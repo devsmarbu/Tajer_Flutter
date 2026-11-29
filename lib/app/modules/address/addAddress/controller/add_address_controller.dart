@@ -97,7 +97,9 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
       validatePhone(phoneController.text);
     });
 
-    getCountryList();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getCountryList();
+    });
   }
 
   
@@ -231,6 +233,7 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
   // -------------------- Save Address --------------------
   void saveAddress() {
     // Validate all fields
+    debugPrint('button tap');
     validateName(nameController.text);
     validateCity(cityController.text);
     validateCountry(selectedCountry.value?.name??"");
@@ -403,10 +406,13 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
       if (addressData.responseCode == "200" &&
           addressData.status == AppConstants.SUCCESS) {
         Future.delayed(const Duration(milliseconds: 100), () {
-          Get.back(
-            result: addressData.msg.isNotEmpty ? addressData.msg : true,
+          Navigator.of(context).pop(
+            addressData.msg.isNotEmpty ? addressData.msg : true,
           );
-        });
+          // Get.back(
+          //     result: addressData.msg.isNotEmpty ? addressData.msg : true,
+          // );
+              });
       } else {
         AppDialog.showMessage(addressData.msg);
       }
@@ -421,8 +427,9 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
   // -------------------- Add Address API --------------------
   Future<void> getCountryList() async {
     if (await AppFunction.isInternetAvailable()) {
+      final context = Get.overlayContext ?? Get.context;
       try {
-        showLoader(Get.context!);
+        if (context != null) showLoader(context);
 
         final response = await getCountryListApi();
 
@@ -453,7 +460,7 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
       } catch (e) {
         print('❌ Exception in addAddress: $e');
       } finally {
-        hideLoader(Get.context!);
+        if (context != null) hideLoader(context);
       }
     }
   }
@@ -461,8 +468,9 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
   // -------------------- Get State API --------------------
   Future<void> getStateList(String id) async {
     if (await AppFunction.isInternetAvailable()) {
+      final context = Get.overlayContext ?? Get.context;
       try {
-        showLoader(Get.context!);
+        if (context != null) showLoader(context);
 
         final response = await getStateListApi(id);
 
@@ -490,7 +498,7 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
       } catch (e) {
         print('❌ Exception in addAddress: $e');
       } finally {
-        hideLoader(Get.context!);
+        if (context != null) hideLoader(context);
       }
     }
   }
@@ -523,8 +531,9 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
   // -------------------- Add State API --------------------
   Future<void> verifyPhone() async {
     if (await AppFunction.isInternetAvailable()) {
+      final context = Get.overlayContext ?? Get.context;
       try {
-        showLoader(Get.context!);
+        if (context != null) showLoader(context);
 
         final response = await verifyPhoneCodeApi(selectedCountryCode.value,phoneController.text);
 
@@ -545,7 +554,7 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
       } catch (e) {
         print('❌ Exception in addAddress: $e');
       } finally {
-        hideLoader(Get.context!);
+        if (context != null) hideLoader(context);
       }
     }
   }
