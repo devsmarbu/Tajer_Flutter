@@ -78,14 +78,15 @@ class RegularProductController extends GetxController with AppLoader {
   ) async {
     cartTypee = cartType;
    // isLoading(true);
-    showLoader(Get.context!);
+    final loaderContext = Get.overlayContext ?? Get.context;
+    if (loaderContext != null) showLoader(loaderContext);
     try {
       final response = await _repository.getCartListingData(
         cartType: cartType,
         isDeliverAllTogether: isDeliverAllTogether,
       );
       isLoading(false);
-      hideLoader(Get.context!);
+      if (loaderContext != null) hideLoader(loaderContext);
       if (response != null) {
         print("✅ $response");
         debugPrint('this is cart lising page ${PrefStore().loadString(AppConstants.sessionId)}');
@@ -131,7 +132,7 @@ class RegularProductController extends GetxController with AppLoader {
       }
     } catch (e) {
       //isLoading(false);
-      hideLoader(Get.context!);
+      if (loaderContext != null) hideLoader(loaderContext);
       print("❌ cart listing fetch error: $e");
     }
   }
@@ -221,7 +222,8 @@ class RegularProductController extends GetxController with AppLoader {
       } else {
         debugPrint('this is payment summary api ${PrefStore().loadString(AppConstants.sessionId)}');
        // isLoading(false);
-        hideLoader(Get.context!);
+        final loaderContext = Get.overlayContext ?? Get.context;
+        if (loaderContext != null) hideLoader(loaderContext);
         paymentSummaryModel.value = response;
         if (response?.displayLoginForm == 1) {
 

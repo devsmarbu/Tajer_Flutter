@@ -29,18 +29,32 @@ class AddressController extends GetxController
   @override
   void onInit() {
     super.onInit();
-    final comeFromCart = (Get.arguments != null && Get.arguments is Map)
-        ? Get.arguments["comeFromCart"] ?? "0"
-        : "0";
+    final comeFromCart =
+        (Get.arguments != null &&
+            Get.arguments is Map &&
+            Get.arguments["comeFromCart"] != null)
+        ? Get.arguments["comeFromCart"].toString()
+        : (Get.parameters["comeFromCart"] ?? "0");
     debugPrint("come from cart value $comeFromCart");
     comeFromCartValue = comeFromCart;
-    getAddressList();
   }
 
-  void selectAddress(String addrId,String addIsDefault) {
+  void initScreen(String comeFromCart) {
+    comeFromCartValue = comeFromCart;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getAddressList();
+    });
+  }
+
+  void selectAddress(
+    String addrId,
+    String addIsDefault, {
+    int? index,
+    BuildContext? screenContext,
+  }) {
     addressIsDefault = addIsDefault;
-    selectedIndex.value = 0;
-    setDefaultAddress(addrId);
+    selectedIndex.value = index ?? 0;
+    setDefaultAddress(addrId, screenContext: screenContext);
   }
 
   void editAddress(int index) async {
@@ -63,14 +77,34 @@ class AddressController extends GetxController
   }
 
   Future<void> addAddress() async {
+    final wasEmpty = addresses.isEmpty;
     final result = await Get.toNamed(
       AppRoutes.addNewAddress,
-      arguments: {"verifiedNumbers": verifiedNumbers},
+      arguments: {
+        "verifiedNumbers": verifiedNumbers,
+        "isFirstAddress": wasEmpty,
+      },
     );
 
     // ✅ Refresh list automatically after address added
     if (result != null && result != false) {
       await getAddressList();
+      if (addresses.isNotEmpty) {
+        final hasDefault = addresses.any((a) => a.addrIsDefault == "1");
+        if (wasEmpty || !hasDefault) {
+          final firstAddrId = addresses.first.addrId ?? "";
+          if (firstAddrId.isNotEmpty) {
+            try {
+              await setDefaultAddressApi(firstAddrId);
+              if (!hasDefault) {
+                await getAddressList();
+              }
+            } catch (e) {
+              debugPrint('❌ Exception setting default address: $e');
+            }
+          }
+        }
+      }
       if (result is String && result.isNotEmpty) {
         AppDialog.showMessage(result);
       }
@@ -109,6 +143,10 @@ class AddressController extends GetxController
             addresses.assignAll(
               addressData.data?.addresses as Iterable<Address>,
             );
+            final defaultIndex = addresses.indexWhere(
+              (a) => a.addrIsDefault == "1",
+            );
+            selectedIndex.value = defaultIndex >= 0 ? defaultIndex : 0;
             if (addressData.data?.verifiedNumbers != null) {
               verifiedNumbers = Map<String, String>.from(
                 addressData.data!.verifiedNumbers!,
@@ -136,7 +174,10 @@ class AddressController extends GetxController
     }
   }
 
-  Future<void> setDefaultAddress(String id) async {
+  Future<void> setDefaultAddress(
+    String id, {
+    BuildContext? screenContext,
+  }) async {
     if (await AppFunction.isInternetAvailable()) {
       try {
         isLoading.value = true;
@@ -156,9 +197,14 @@ class AddressController extends GetxController
             debugPrint("come from cart value$comeFromCartValue");
             if (comeFromCartValue == "1") {
               debugPrint("come from cart");
-              Future.delayed(Duration(milliseconds: 100), () {
-                // Get.back(result: comeFromCartValue);
-                Navigator.of(Get.context!).pop(comeFromCartValue);
+              Future.delayed(const Duration(milliseconds: 100), () {
+                final navContext =
+                    (screenContext != null && screenContext.mounted)
+                    ? screenContext
+                    : Get.context;
+                if (navContext != null && Navigator.of(navContext).canPop()) {
+                  Navigator.of(navContext).pop(comeFromCartValue);
+                }
               });
             } else {
               getAddressList();

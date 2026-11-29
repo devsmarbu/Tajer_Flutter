@@ -6,15 +6,36 @@ import '../../../../../../utils/app_colors.dart';
 import '../../../../../../utils/app_strings.dart';
 import '../controller/address_controller.dart';
 
-class AddressListScreen extends StatelessWidget {
-   AddressListScreen({super.key});
+class AddressListScreen extends StatefulWidget {
+  const AddressListScreen({super.key});
 
-  final AddressController controller =
-  Get.put(AddressController(), permanent: true);
+  @override
+  State<AddressListScreen> createState() => _AddressListScreenState();
+}
+
+class _AddressListScreenState extends State<AddressListScreen> {
+  late final AddressController controller;
+  late final String comeFromCart;
+
+  @override
+  void initState() {
+    super.initState();
+    comeFromCart =
+        (Get.arguments != null &&
+            Get.arguments is Map &&
+            Get.arguments["comeFromCart"] != null)
+        ? Get.arguments["comeFromCart"].toString()
+        : (Get.parameters["comeFromCart"] ?? "0");
+
+    controller = Get.isRegistered<AddressController>()
+        ? Get.find<AddressController>()
+        : Get.put(AddressController());
+
+    controller.initScreen(comeFromCart);
+  }
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: Colors.grey[100],
       appBar: AppBar(
@@ -31,10 +52,6 @@ class AddressListScreen extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () {
-            final comeFromCart = (Get.arguments != null && Get.arguments is Map)
-                ? Get.arguments["comeFromCart"] ?? "0"
-                : "0";
-             // Get.back(result: comeFromCart);
             Navigator.of(context).pop(comeFromCart);
           },
         ),
@@ -91,7 +108,12 @@ class AddressListScreen extends StatelessWidget {
                         child: InkWell(
                           borderRadius: BorderRadius.circular(12),
                           onTap: () {
-                            controller.selectAddress(item.addrId ?? "",item.addrIsDefault??"");
+                            controller.selectAddress(
+                              item.addrId ?? "",
+                              item.addrIsDefault ?? "",
+                              index: index,
+                              screenContext: context,
+                            );
                           },
                           child: Container(
                             margin: const EdgeInsets.symmetric(

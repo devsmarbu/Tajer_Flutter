@@ -458,17 +458,20 @@ class AccountController extends GetxController with AccountApiClient, AppLoader,
 
         if (common.responseCode == "200") {
           if (common.status == AppConstants.SUCCESS) {
-            pref.saveString(AppConstants.sessionToken, "");
-            pref.saveString(AppConstants.fcmToken, "");
-            pref.saveString(AppConstants.userPhone, "");
-            pref.saveString(AppConstants.userEmail, "");
-            pref.saveBoolean(AppConstants.skipForNow, false);
-            Get.deleteAll(force: true);     // delete everything
-            Get.put(SplashController());    // restore required
-            Get.put(BottomNavController());
-            Get.put(LocalizationService());
+            pref.clearAll();
             Future.delayed(const Duration(milliseconds: 30), () {
-              Get.offAllNamed(AppRoutes.login);
+              Get.offAllNamed(AppRoutes.bottomNavigation);
+              Future.microtask(() {
+                Get.toNamed(AppRoutes.login);
+                // Delete all controllers AFTER navigation is complete,
+                // so MyRootApp doesn't try to find them mid-rebuild.
+                Get.deleteAll(force: true);
+                Get.put(SplashController(), permanent: true);            // restore required
+                Get.put(BottomNavController(), permanent: true);
+                Get.put(LocalizationService(), permanent: true);
+                Get.put(ChatbotController(), permanent: true);           // must be re-registered – MyRootApp.build() calls Get.find<ChatbotController>()
+
+              });
             });
           } else {
             hideLoader(Get.context!);

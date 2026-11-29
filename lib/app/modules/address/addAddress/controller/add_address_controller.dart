@@ -83,6 +83,9 @@ class AddAddressController extends GetxController with AddressApiClient, AppLoad
     if (args != null && args['addressIsDefault'] != null) {
       addressIsDefault.value = args["addressIsDefault"].toString();
     }
+    if (args != null && args['isFirstAddress'] == true) {
+      isDefault.value = true;
+    }
 
     if (args != null && args['addressDetail'] != null) {
       final address = args?["addressDetail"] as Address?;

@@ -80,15 +80,18 @@ class LoginController extends GetxController {
       debugPrint(" Work Email Msg: ${workEmailMsg.value}");
 
       Future.delayed(const Duration(milliseconds: 500), () {
-        Get.snackbar(
-          AppStrings.APP_ERROR.tr,
-          workEmailMsg.value,
-          snackPosition: SnackPosition.TOP,
-          backgroundColor: Colors.black,
-          colorText: Colors.white,
-          margin: const EdgeInsets.all(12),
-          duration: const Duration(seconds: 3),
-        );
+        final ctx = Get.context;
+        if (ctx != null) {
+          ScaffoldMessenger.of(ctx).showSnackBar(
+            SnackBar(
+              content: Text(workEmailMsg.value),
+              backgroundColor: Colors.black,
+              behavior: SnackBarBehavior.floating,
+              margin: const EdgeInsets.all(12),
+              duration: const Duration(seconds: 3),
+            ),
+          );
+        }
       });
     }
   }
@@ -209,13 +212,16 @@ class LoginController extends GetxController {
         loginUserWithOtp();
       }
     } else {
-      Get.snackbar(
-        "Error",
-        "Please fix the errors before login",
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      final ctx = Get.context;
+      if (ctx != null) {
+        ScaffoldMessenger.of(ctx).showSnackBar(
+          const SnackBar(
+            content: Text("Please fix the errors before login"),
+            backgroundColor: Colors.red,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
     }
   }
 
@@ -299,7 +305,13 @@ class LoginController extends GetxController {
             AppDialog.showMessage(common.msg);
           }
         } else if (common.responseCode == "404") {
-          showRegisterDialog(Get.context!, "Your email does not exist. Do you want to Register?");
+          final dialogCtx = Get.overlayContext ?? Get.context;
+          if (dialogCtx != null) {
+            showRegisterDialog(
+              dialogCtx,
+              "Your email does not exist. Do you want to Register?",
+            );
+          }
         } else {
           AppDialog.showMessage(common.msg);
         }
@@ -348,7 +360,13 @@ class LoginController extends GetxController {
 
         }else if(common.responseCode=="404"){
           // errorMessage.value = common.msg;
-          showRegisterDialog(Get.context!,"Your phone does not exist. Do you want to Register ?");
+          final dialogCtx = Get.overlayContext ?? Get.context;
+          if (dialogCtx != null) {
+            showRegisterDialog(
+              dialogCtx,
+              "Your phone does not exist. Do you want to Register ?",
+            );
+          }
 
         }else {
           AppDialog.showMessage(common.msg);
@@ -367,11 +385,11 @@ class LoginController extends GetxController {
 
 
 
-  void showRegisterDialog(BuildContext context,String message) {
+  void showRegisterDialog(BuildContext context, String message) {
     showDialog(
       context: context,
       barrierDismissible: false, // prevents dismiss on tap outside
-      builder: (BuildContext context) {
+      builder: (BuildContext dialogContext) {
         return AlertDialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
@@ -388,7 +406,8 @@ class LoginController extends GetxController {
           actions: [
             TextButton(
               onPressed: () {
-                Get.back(); // Close dialog
+                Get.back();
+                // Navigator.of(dialogContext).pop(); // Close dialog
               },
               child: const Text(
                 AppStrings.app_cancel,
@@ -402,7 +421,7 @@ class LoginController extends GetxController {
             const SizedBox(width: 10),
             TextButton(
               onPressed: () {
-                Get.back();
+                Navigator.of(dialogContext).pop();
                 // Navigate to register screen or perform any action
                 Get.toNamed(AppRoutes.signUp);
               },

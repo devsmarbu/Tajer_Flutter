@@ -12,7 +12,6 @@ import '../../../../Extensions/alert.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_labels.dart';
 import '../../../../core/routes/app_routes.dart';
-import '../../../address/addressList/view/address_list_screen.dart';
 import '../../address/address_view.dart';
 import '../../choose_payment/choose_payment_view.dart';
 import '../../coupon_view/coupon_view.dart';
@@ -224,16 +223,12 @@ class _CartPageState extends State<CartPage> with AppLoader {
                                 ?.cartSelectedShippingAddress,
                             isSelected: true,
                             onEdit: () async {
-                              // final result = await Get.to(
-                              //   () => AddressListScreen(),
-                              //   arguments: {"comeFromCart": "1"},
-                              // );
                               final result = await Get.toNamed(
                                 AppRoutes.shippingAddress,
                                 arguments: {"comeFromCart": "1"},
                               );
-                              debugPrint(result);
-                              if (result == "1") {
+                              debugPrint("$result");
+                              if (result == "1" || result == null) {
                                 controller.getCartListing(
                                   (controller.isDeliverAllTogether.value == true
                                       ? "1"
@@ -265,11 +260,11 @@ class _CartPageState extends State<CartPage> with AppLoader {
                                       ),
                                     ),
                                     onPressed: () async {
-                                      final result = await Get.to(
-                                        () => AddressListScreen(),
+                                      final result = await Get.toNamed(
+                                        AppRoutes.shippingAddress,
                                         arguments: {"comeFromCart": "1"},
                                       );
-                                      if (result == "1") {
+                                      if (result == "1" || result == null) {
                                         controller.getCartListing(
                                           (controller
                                                       .isDeliverAllTogether

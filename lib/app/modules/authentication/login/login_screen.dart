@@ -44,7 +44,9 @@ class LoginScreen extends StatelessWidget {
             button: true,
             child: IconButton(
               key: const Key("back_button"),
-              onPressed: () => Get.back(),
+              onPressed: () {
+                Navigator.of(context).maybePop();
+              },
               icon: const Icon(Icons.arrow_back),
             ),
           ),
