@@ -11,6 +11,7 @@ import 'package:tajer/app/data/events/app_analytics_service.dart';
 import 'package:tajer/app/modules/authentication/socialController/social_controller.dart';
 import 'package:tajer/app/modules/authentication/splash/controller/splash_controller.dart';
 import 'package:tajer/common/functions/app_function.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/app_strings.dart';
 import 'package:tiktok_events_sdk/tiktok_events_sdk.dart';
 import '../../../../common/widgets/app_dialog.dart';
@@ -388,7 +389,7 @@ class LoginController extends GetxController {
           actions: [
             TextButton(
               onPressed: () {
-                Get.back(); // Close dialog
+                AppNavigation.safeBack(context: context); // Close dialog
               },
               child: const Text(
                 AppStrings.app_cancel,
@@ -402,7 +403,7 @@ class LoginController extends GetxController {
             const SizedBox(width: 10),
             TextButton(
               onPressed: () {
-                Get.back();
+                AppNavigation.safeBack(context: context);
                 // Navigate to register screen or perform any action
                 Get.toNamed(AppRoutes.signUp);
               },

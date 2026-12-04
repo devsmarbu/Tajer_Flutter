@@ -6,6 +6,7 @@ import 'package:tajer/app/modules/wallet/myWallet/models/transaction_data.dart';
 import 'package:tajer/app/modules/wallet/myWallet/models/wallet_payout.dart';
 import 'package:tajer/app/modules/wallet/wallet_api_client.dart';
 import 'package:tajer/utils/app_loader.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/common_data.dart';
 import 'package:tajer/utils/pref_store.dart';
 import '../../../../../common/functions/app_function.dart';
@@ -261,7 +262,7 @@ class WalletController extends GetxController with WalletApiClient, AppLoader {
                   ),
                   IconButton(
                     icon: const Icon(Icons.close),
-                    onPressed: () => Get.back(),
+                    onPressed: () => AppNavigation.safeBack(context: context),
                   ),
                 ],
               ),
@@ -281,7 +282,7 @@ class WalletController extends GetxController with WalletApiClient, AppLoader {
                       title: Text(plugin.pluginName),
                       trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                         onTap: () async {
-                          Get.back();
+                          AppNavigation.safeBack(context: context);
                           // Delay navigation slightly to ensure bottom sheet closes completely
                           await Future.delayed(const Duration(milliseconds: 300));
 

@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/app_strings.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -163,7 +164,7 @@ class AppUpdateService {
             actions: [
                if (!isForce)
                 TextButton(
-                  onPressed: () => Get.back(),
+                  onPressed: () => AppNavigation.safeBack(context: ctx),
                   child: Text("APP_LATER".tr,style: TextStyle(fontFamily: 'Nunito',fontSize: 15,fontWeight: FontWeight.w600,color: Colors.black)),
                 ),
               TextButton(

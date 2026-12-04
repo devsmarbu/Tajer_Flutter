@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:tajer/app/core/constants/app_constants.dart';
 import 'package:tajer/app/modules/Account/models/language.dart';
 import 'package:tajer/utils/app_loader.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/app_strings.dart';
 import '../../../../../utils/app_colors.dart';
 import '../../../translations/localization_service.dart';
@@ -79,7 +80,7 @@ class _ChangeLanguagePopoverState extends State<ChangeLanguagePopover> {
                     button: true,
                     child: IconButton(
                       key: const ValueKey("btn_close_language_sheet"),
-                      onPressed: () => Get.back(),
+                      onPressed: () => AppNavigation.safeBack(context: context),
                       icon: const Icon(Icons.close, color: Colors.black, size: 26),
                     ),
                   ),
@@ -115,7 +116,7 @@ class _ChangeLanguagePopoverState extends State<ChangeLanguagePopover> {
                     await LocalizationService.to.changeLocale(
                       Locale(lang.languageCode, lang.languageCountryCode ?? "US"),
                     );
-                    Get.back();
+                    if (mounted) AppNavigation.safeBack(context: context);
                       
                     await controller.fetchSplashScreenData();
                     await LocalizationService.to.loadCurrentLocaleFile();

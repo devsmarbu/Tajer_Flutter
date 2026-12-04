@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:tajer/app/Extensions/convert_extension.dart';
 import 'package:tajer/marque_label.dart';
 import '../../../../../utils/app_colors.dart';
+import '../../../../utils/app_navigation.dart';
 import '../../../../utils/app_strings.dart';
 import '../../../../utils/pref_store.dart';
 import '../../../core/constants/app_constants.dart';
@@ -139,7 +140,7 @@ class _ProductListPageState extends State<ProductListPage> {
             padding: const EdgeInsetsDirectional.only(end: 15),
             child: GestureDetector(
               onTap: () {
-                Get.back();
+                AppNavigation.safeBack(context: context);
                 Get.toNamed(AppRoutes.cartPage);
               },
               child: Stack(

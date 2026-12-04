@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../common/widgets/common_text_field.dart';
 import 'package:get/get.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import '../product_detail_controller.dart';
 
 class ReportFormPopover extends StatefulWidget {
@@ -126,7 +127,7 @@ class _ReportFormPopoverState extends State<ReportFormPopover> {
                             comment,
                             widget.selprodId,
                           );
-                          Get.back(); // close popover
+                          if (mounted) AppNavigation.safeBack(context: context); // close popover
                           Get.snackbar(
                             "Success",
                             "Report submitted successfully",

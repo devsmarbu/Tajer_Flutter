@@ -6,6 +6,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:tajer/app/data/service/order_api_client.dart';
 import 'package:tajer/app/modules/orders/orderDetail/models/order_detail.dart';
 import 'package:tajer/utils/app_loader.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import '../../../../../common/functions/app_function.dart';
 import '../../../../../common/widgets/app_dialog.dart';
 import '../../../../../utils/app_colors.dart';
@@ -262,7 +263,7 @@ class MyOrdersController extends GetxController with OrderApiClient,AppLoader {
                                 currentPage=1;
                                 status=filterList[index].orderStatusId=="-1"?"":
                                 filterList[index].orderStatusId;
-                                Get.back();
+                                AppNavigation.safeBack(context: context);
                                 fetchOrders();
 
                               });

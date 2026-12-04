@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/modules/wish_list/wish_list_controller.dart';
 import 'package:tajer/app/modules/wish_list/wish_list_model.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/app_strings.dart';
 
 import 'create_wishlist_view/create_wishlist_view.dart';
@@ -177,7 +178,7 @@ class _WishlistNamesViewPopOverState extends State<WishlistNamesViewPopOver> {
                                   controller.wishList[index].uwlistId ?? "",
                                   "1",
                                 );
-                                Get.back(result: isInAnyWishlist);
+                                if (mounted) AppNavigation.safeBack(result: isInAnyWishlist, context: context);
                               },
                               borderRadius: BorderRadius.circular(10),
                               child: Container(

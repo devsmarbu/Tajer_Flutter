@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/core/constants/app_constants.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/app/data/service/account_api_client.dart';
 import 'package:tajer/app/modules/Account/models/currency_response.dart';
 import 'package:tajer/app/modules/Account/models/language.dart';
@@ -366,7 +367,7 @@ class AccountController extends GetxController with AccountApiClient, AppLoader,
                                   pref.saveString(AppConstants.currencyId, currencies[index].currencyId);
                                   pref.saveString(AppConstants.currencySymbol, currencies[index].currencyCode);
                                   selectedCurrency = value!;
-                                  Get.back();
+                                  AppNavigation.safeBack(context: context);
                                   await PrefStore().saveBoolean(AppParams.refreshHome, true);
                                           
                                   if (Get.isRegistered<HomeController>()) {

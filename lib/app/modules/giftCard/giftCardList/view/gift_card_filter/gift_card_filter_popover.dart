@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tajer/utils/app_colors.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/app_strings.dart';
 
 class GiftCardFilterPopover extends StatefulWidget {
@@ -63,11 +64,14 @@ class _GiftCardFilterPopoverState extends State<GiftCardFilterPopover> {
                       ),
                       IconButton(
                           onPressed: () {
-                            Get.back(result: {
-                              "keyword": searchController.text,
-                              "status": selectedStatus ?? "",
-                              "paymentStatus": selectedPaymentStatus ?? "",
-                            });
+                            AppNavigation.safeBack(
+                              context: context,
+                              result: {
+                                "keyword": searchController.text,
+                                "status": selectedStatus ?? "",
+                                "paymentStatus": selectedPaymentStatus ?? "",
+                              },
+                            );
                           },
                         icon: const Icon(Icons.close, color: Colors.black, size: 26),
                       ),
@@ -130,12 +134,15 @@ class _GiftCardFilterPopoverState extends State<GiftCardFilterPopover> {
                               searchController.clear();
                             });
 
-                            Get.back(result: {
-                              "clearAll": true,
-                              "keyword": "",
-                              "status": "",
-                              "paymentStatus": "",
-                            });
+                            AppNavigation.safeBack(
+                              context: context,
+                              result: {
+                                "clearAll": true,
+                                "keyword": "",
+                                "status": "",
+                                "paymentStatus": "",
+                              },
+                            );
                           },
                           child: Text(AppStrings.app_clear_all.tr,
                               style: TextStyle(color: AppColors.black1,
@@ -162,12 +169,15 @@ class _GiftCardFilterPopoverState extends State<GiftCardFilterPopover> {
                             }
 
                             // All good → pass filter data
-                            Get.back(result: {
-                              "clearAll": false,
-                              "keyword": searchController.text,
-                              "status": selectedStatus ?? "",
-                              "paymentStatus": selectedPaymentStatus ?? "",
-                            });
+                            AppNavigation.safeBack(
+                              context: context,
+                              result: {
+                                "clearAll": false,
+                                "keyword": searchController.text,
+                                "status": selectedStatus ?? "",
+                                "paymentStatus": selectedPaymentStatus ?? "",
+                              },
+                            );
                           },
                           child: Text(AppStrings.appApply.toUpperCase().tr,
                           style: TextStyle(color: AppColors.black1,

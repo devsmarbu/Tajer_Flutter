@@ -11,6 +11,7 @@ import 'package:tajer/app/data/respository/home_respository.dart';
 import 'package:tajer/app/modules/product_detail/add_to_cart_model/add_to_cart_model.dart';
 import 'package:tajer/app/modules/product_detail/productSizeInfo/size_chart_screen.dart';
 import 'package:tajer/utils/app_dialog.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tiktok_events_sdk/tiktok_events_sdk.dart';
 import '../../../../common/widgets/app_dialog.dart';
 import '../../../../utils/pref_store.dart';
@@ -119,11 +120,7 @@ class SelectSizeController extends GetxController {
             value: double.tryParse(price) ?? 0.0,
           );
           if (directAddedToCart == '0') {
-            if (Get.isBottomSheetOpen == true || Get.isDialogOpen == true) {
-              Get.back();
-            } else {
-              Navigator.of(Get.context!).pop();
-            }
+            AppNavigation.safeBack(context: Get.overlayContext ?? Get.context);
           }
         }
         

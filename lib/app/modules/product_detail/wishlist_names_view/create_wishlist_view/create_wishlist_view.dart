@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/app_strings.dart';
 
 import '../../../../../common/widgets/common_text_field.dart';
@@ -68,7 +69,7 @@ class CreateWishlistPopover extends StatelessWidget {
                           final name = titleController.text.trim();
                           debugPrint(
                               "List created: ${titleController.text} - ${commentController.text}");
-                          Get.back(result: name);
+                          AppNavigation.safeBack(result: name, context: context);
                         },
                         child: Text(
                           AppStrings.appCreate.toUpperCase().tr,

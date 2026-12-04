@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:tajer/app/Extensions/convert_extension.dart';
 import 'package:tajer/app/firebase/one_signal_notification.dart';
 import 'package:tajer/marque_label.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/pref_store.dart';
 import '../../../main_extension.dart';
 import '../../../utils/app_loader.dart';
@@ -593,7 +594,7 @@ class _HomeViewState extends State<HomeView> {
                   Positioned.fill(
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
-                      onTap: () => Get.back(),
+                      onTap: () => AppNavigation.safeBack(context: context),
                       child: Container(color: Colors.black.withOpacity(0.6)),
                     ),
                   ),
@@ -649,7 +650,7 @@ class _HomeViewState extends State<HomeView> {
                             top: -40,
                             right: 0,
                             child: GestureDetector(
-                              onTap: () => Get.back(),
+                              onTap: () => AppNavigation.safeBack(context: context),
                               child: Container(
                                 padding: const EdgeInsets.all(6),
                                 decoration: BoxDecoration(

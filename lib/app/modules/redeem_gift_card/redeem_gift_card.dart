@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/modules/wallet/myWallet/controller/wallet_controller.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/app_strings.dart';
 import '../../../../../common/widgets/common_text_field.dart';
 
@@ -19,7 +20,7 @@ class RedeemGiftCard extends StatelessWidget {
         children: [
           // Tap outside to dismiss
           GestureDetector(
-            onTap: () => Get.back(),
+            onTap: () => AppNavigation.safeBack(context: context),
             child: Container(color: Colors.transparent),
           ),
 
@@ -78,7 +79,7 @@ class RedeemGiftCard extends StatelessWidget {
 
                           // TODO: Replace this with actual redeem API call
                           controller.redeemGiftCard(code);
-                          Get.back();
+                          AppNavigation.safeBack(context: context);
                         },
                         child: const Text(
                           AppStrings.app_redeem,
@@ -113,7 +114,7 @@ class RedeemGiftCard extends StatelessWidget {
                 ],
               ),
               child: IconButton(
-                onPressed: () => Get.back(),
+                onPressed: () => AppNavigation.safeBack(context: context),
                 icon: const Icon(Icons.close, size: 28, color: Colors.black),
               ),
             ),

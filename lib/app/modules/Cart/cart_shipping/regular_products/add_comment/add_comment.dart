@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/app_strings.dart';
 
 Future<String?> showCommentDialog(BuildContext context) async {
@@ -56,7 +57,7 @@ Future<String?> showCommentDialog(BuildContext context) async {
                       ),
                     ),
                     onPressed: () {
-                      Get.back(); // close without result
+                      AppNavigation.safeBack(context: context); // close without result
                     },
                     child: Text(AppStrings.appCancel.toUpperCase().tr),
                   ),
@@ -75,7 +76,10 @@ Future<String?> showCommentDialog(BuildContext context) async {
                     ),
                     onPressed: () {
                       final text = commentController.text.trim();
-                      Get.back(result: text.isNotEmpty ? text : null);
+                      AppNavigation.safeBack(
+                        context: context,
+                        result: text.isNotEmpty ? text : null,
+                      );
                     },
                     child: Text(AppStrings.appAddComment.toUpperCase().tr),
                   ),

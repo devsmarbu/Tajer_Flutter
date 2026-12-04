@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../../utils/app_navigation.dart';
 import '../../../../../utils/app_strings.dart';
 
 class SortBottomSheet extends StatelessWidget {
@@ -43,7 +44,7 @@ class SortBottomSheet extends StatelessWidget {
                       ),
                     ),
                     GestureDetector(
-                      onTap: () => Get.back(result: {"sortKey": ""}),
+                      onTap: () => AppNavigation.safeBack(result: {"sortKey": ""}, context: context),
                       child: Text(
                         AppStrings.app_reset.tr,
                         style: const TextStyle(
@@ -70,7 +71,7 @@ class SortBottomSheet extends StatelessWidget {
                       ? "price_asc"
                       : "price_desc";
 
-                  Get.back(result: {"sortKey": sortKey});
+                  AppNavigation.safeBack(result: {"sortKey": sortKey}, context: context);
                 },
               ),
               ),
@@ -99,7 +100,7 @@ class SortBottomSheet extends StatelessWidget {
             ),
             child: IconButton(
               icon: const Icon(Icons.close, size: 22, color: Colors.black),
-              onPressed: () => Get.back(),
+              onPressed: () => AppNavigation.safeBack(context: context),
             ),
           ),
         ),
