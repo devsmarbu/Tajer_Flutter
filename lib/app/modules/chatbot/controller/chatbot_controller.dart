@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart' show Colors;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:flutter/widgets.dart' show Locale, Rect;
+import 'package:flutter/widgets.dart' show Locale, Offset, Rect, Size;
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -49,6 +49,29 @@ class ChatbotController extends GetxController {
   /// make the whole WebView interactive so the message input reliably receives
   /// taps/typing; when closed only the bubble region is interactive.
   final isChatOpen = false.obs;
+
+  /// User drag offset for the floating chatbot bubble when closed.
+  final Rx<Offset> bubbleDragOffset = Offset.zero.obs;
+
+  /// Updates [bubbleDragOffset] by [delta], clamped within the visible screen
+  /// area above the bottom tab bar.
+  void updateBubbleDragOffset(
+    Offset delta,
+    Size screenSize,
+    Rect? rect, {
+    double topInset = 8.0,
+  }) {
+    if (rect == null) return;
+    final next = bubbleDragOffset.value + delta;
+    final minDx = 8.0 - rect.left;
+    final maxDx = (screenSize.width - rect.width - 8.0) - rect.left;
+    final minDy = topInset - rect.top;
+    final maxDy = (screenSize.height - rect.height - 80.0) - rect.top;
+
+    final clampedDx = minDx <= maxDx ? next.dx.clamp(minDx, maxDx) : 0.0;
+    final clampedDy = minDy <= maxDy ? next.dy.clamp(minDy, maxDy) : 0.0;
+    bubbleDragOffset.value = Offset(clampedDx, clampedDy);
+  }
 
   @override
   void onInit() {

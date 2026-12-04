@@ -9,8 +9,16 @@ import '../controller/chatbot_controller.dart';
 /// its own floating bubble/panel directly inside a transparent, full-screen
 /// WebView. Only the rectangle the widget actually occupies is interactive —
 /// every other touch falls through to the app underneath.
-class ChatbotOverlay extends StatelessWidget {
+class ChatbotOverlay extends StatefulWidget {
   const ChatbotOverlay({super.key});
+
+  @override
+  State<ChatbotOverlay> createState() => _ChatbotOverlayState();
+}
+
+class _ChatbotOverlayState extends State<ChatbotOverlay> {
+  Offset? _dragStart;
+  bool _isDragging = false;
 
   @override
   Widget build(BuildContext context) {
@@ -48,14 +56,47 @@ class ChatbotOverlay extends StatelessWidget {
           ),
         );
       } else {
+        final offset = c.bubbleDragOffset.value;
+        final double viewHeight = (mq.size.height - 80).clamp(0.0, mq.size.height);
+
         return Positioned(
-          left: 0,
-          top: 0,
-          right: 0,
-          bottom: 80, // Ends exactly above the bottom tab bar (allowing bottomInset: 0)
+          left: offset.dx,
+          top: offset.dy,
+          width: mq.size.width,
+          height: viewHeight,
           child: _ChatHitArea(
             hitRect: hitRect,
-            child: WebViewWidget(controller: controller),
+            child: Listener(
+              behavior: HitTestBehavior.translucent,
+              onPointerDown: (event) {
+                _dragStart = event.position;
+                _isDragging = false;
+              },
+              onPointerMove: (event) {
+                final start = _dragStart;
+                if (start == null) return;
+                if (!_isDragging && (event.position - start).distance > 8.0) {
+                  _isDragging = true;
+                }
+                if (_isDragging) {
+                  c.updateBubbleDragOffset(
+                    event.delta,
+                    mq.size,
+                    rect,
+                    topInset: mq.viewPadding.top + 8.0,
+                  );
+                }
+              },
+              onPointerUp: (_) {
+                _dragStart = null;
+                _isDragging = false;
+              },
+              onPointerCancel: (_) {
+                _dragStart = null;
+                _isDragging = false;
+              },
+              child: WebViewWidget(controller: controller),
+            ),
           ),
         );
       }
