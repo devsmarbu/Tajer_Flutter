@@ -123,8 +123,12 @@ class ApiService {
             debugPrint('cyyyrent baseurl is${response.realUri.path}');
             if (!response.realUri.path.contains(AppConstants.paymentSummaryWithShippingSelection)) {
               Future.microtask(() {
-                // Get.offAllNamed(AppRoutes.login);
-                Get.toNamed(AppRoutes.login);
+                if (Get.currentRoute != AppRoutes.login) {
+                  Get.toNamed(
+                    AppRoutes.login,
+                    arguments: {"redirectedFromSessionExpired": true},
+                  );
+                }
               });
               return; // stop further processing
             }

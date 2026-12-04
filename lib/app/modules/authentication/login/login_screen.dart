@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/core/constants/app_constants.dart';
+import 'package:tajer/app/core/routes/app_routes.dart';
 import 'package:tajer/app/modules/authentication/socialController/social_controller.dart';
+import 'package:tajer/app/modules/navigation/bottom_navigation.dart';
+import 'package:tajer/utils/app_navigation.dart';
 import 'package:tajer/utils/pref_store.dart';
 import '../../../../common/widgets/common_loader.dart';
 import '../../../../common/widgets/common_text_field.dart';
@@ -23,7 +26,21 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isEmail = Get.arguments?["isEmail"] ?? true;
+    final bool isEmail =
+        (Get.arguments is Map ? Get.arguments["isEmail"] : null) ?? true;
+    final bool redirectedFromSessionExpired =
+        Get.arguments is Map && Get.arguments["redirectedFromSessionExpired"] == true;
+
+    void handleBack() {
+      if (redirectedFromSessionExpired) {
+        if (Get.isRegistered<BottomNavController>()) {
+          Get.find<BottomNavController>().changeTab(0);
+        }
+        Get.offAllNamed(AppRoutes.bottomNavigation);
+      } else {
+        AppNavigation.safeBack(context: context);
+      }
+    }
 
     final controller = Get.put(LoginController(isEmail: isEmail.obs));
     final controllerSocial = Get.put(SocialController());
@@ -44,7 +61,7 @@ class LoginScreen extends StatelessWidget {
             button: true,
             child: IconButton(
               key: const Key("back_button"),
-              onPressed: () => Get.back(),
+              onPressed: handleBack,
               icon: const Icon(Icons.arrow_back),
             ),
           ),
@@ -467,7 +484,15 @@ class LoginScreen extends StatelessWidget {
       );
     }
 
-    return content;
+    return PopScope(
+      canPop: !redirectedFromSessionExpired,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && redirectedFromSessionExpired) {
+          handleBack();
+        }
+      },
+      child: content,
+    );
   }
 
   // Widget infoBox(LoginController controller) {
