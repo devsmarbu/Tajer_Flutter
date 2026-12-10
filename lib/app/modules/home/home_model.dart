@@ -510,6 +510,10 @@ class HomeProduct {
   final String? is_in_any_wishlist;
   final List<dynamic>? ribbons;
   final String? saveBgColor;
+  final String? bogoFound;
+  final String? bogoBuyQty;
+  final String? bogoFreeQty;
+  final String? bogoLabel;
 
   HomeProduct({
     this.prodcatName,
@@ -549,6 +553,10 @@ class HomeProduct {
     this.ribbons,
     this.is_in_any_wishlist,
     this.saveBgColor,
+    this.bogoFound,
+    this.bogoBuyQty,
+    this.bogoFreeQty,
+    this.bogoLabel,
   });
 
   factory HomeProduct.fromJson(Map<String, dynamic> json) => HomeProduct(
@@ -594,6 +602,10 @@ class HomeProduct {
     product_video_gif_url: json["product_video_gif_url"],
     is_in_any_wishlist: json["is_in_any_wishlist"],
     saveBgColor: json["saveBgColor"] ?? json["save_bg_color"],
+    bogoFound: json["bogo_found"]?.toString(),
+    bogoBuyQty: json["bogo_buy_qty"]?.toString(),
+    bogoFreeQty: json["bogo_free_qty"]?.toString(),
+    bogoLabel: json["bogoLabel"]?.toString(),
     ribbons: json["ribbons"] == null
         ? []
         : List<dynamic>.from(json["ribbons"]!.map((x) => x)),
@@ -638,6 +650,10 @@ class HomeProduct {
     "product_video_gif_url": product_video_gif_url,
     "is_in_any_wishlist": is_in_any_wishlist,
     "saveBgColor": saveBgColor,
+    "bogo_found": bogoFound,
+    "bogo_buy_qty": bogoBuyQty,
+    "bogo_free_qty": bogoFreeQty,
+    "bogoLabel": bogoLabel,
     "ribbons": ribbons == null
         ? []
         : List<dynamic>.from(ribbons!.map((x) => x)),
@@ -876,6 +892,10 @@ class Product {
   final String? availableInLocation;
   final String? selprodId;
   final String? saveBgColor;
+  final String? bogoFound;
+  final String? bogoBuyQty;
+  final String? bogoFreeQty;
+  final String? bogoLabel;
 
   Product({
     this.splpriceDisplayListPrice,
@@ -908,6 +928,10 @@ class Product {
     this.availableInLocation,
     this.selprodId,
     this.saveBgColor,
+    this.bogoFound,
+    this.bogoBuyQty,
+    this.bogoFreeQty,
+    this.bogoLabel,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
@@ -947,6 +971,10 @@ class Product {
     availableInLocation: json["availableInLocation"],
     selprodId: json["selprod_id"],
     saveBgColor: json["saveBgColor"] ?? json["save_bg_color"],
+    bogoFound: json["bogo_found"]?.toString(),
+    bogoBuyQty: json["bogo_buy_qty"]?.toString(),
+    bogoFreeQty: json["bogo_free_qty"]?.toString(),
+    bogoLabel: json["bogoLabel"]?.toString(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -984,6 +1012,10 @@ class Product {
     "availableInLocation": availableInLocation,
     "selprod_id": selprodId,
     "saveBgColor": saveBgColor,
+    "bogo_found": bogoFound,
+    "bogo_buy_qty": bogoBuyQty,
+    "bogo_free_qty": bogoFreeQty,
+    "bogoLabel": bogoLabel,
   };
 }
 

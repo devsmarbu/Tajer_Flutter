@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/modules/home/home_controller.dart';
 import 'package:tajer/app/modules/productList/controllers/product_controller.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 import '../header_view/header_view.dart';
 import '../home_model.dart';
 
@@ -206,6 +207,10 @@ class _BeautyProductCellViewState extends State<BeautyProductCellView> {
                                             ],
                                           ],
                                         ),
+                                      if ((product.bogoLabel ?? "").trim().isNotEmpty) ...[
+                                        const SizedBox(height: 3),
+                                        BogoBadge(label: product.bogoLabel, fontSize: 8),
+                                      ],
                                     ],
                                   ),
                                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:tajer/app/modules/product_detail/select_size/select_size_controller.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 import '../../../../utils/pref_store.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../authentication/login/login_screen.dart';
@@ -329,29 +330,47 @@ class _DualHorizontalProductViewState extends State<DualHorizontalProductView> {
                       ),
                     ),
 
-                    /// SAVE PERCENTAGE BADGE
-                    if (hasDiscount)
+                    /// SAVE PERCENTAGE & BOGO BADGE
+                    if (hasDiscount || (product.bogoLabel ?? "").trim().isNotEmpty)
                       Positioned(
                         top: 10,
                         left: 10,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: badgeBgColor,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          child: Text(
-                            saveBadgeText,
-                            style: TextStyle(
-                              color: badgeTextColor,
-                              fontSize: 9,
-                              fontWeight: FontWeight.w700,
-                              fontFamily: 'Nunito',
-                            ),
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (hasDiscount)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 5,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: badgeBgColor,
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                                child: Text(
+                                  saveBadgeText,
+                                  style: TextStyle(
+                                    color: badgeTextColor,
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.w700,
+                                    fontFamily: 'Nunito',
+                                  ),
+                                ),
+                              ),
+                            if (hasDiscount && (product.bogoLabel ?? "").trim().isNotEmpty)
+                              const SizedBox(height: 4),
+                            if ((product.bogoLabel ?? "").trim().isNotEmpty)
+                              BogoBadge(
+                                label: product.bogoLabel,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 5,
+                                ),
+                                fontSize: 9,
+                              ),
+                          ],
                         ),
                       ),
 

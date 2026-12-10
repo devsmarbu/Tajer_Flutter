@@ -56,6 +56,12 @@ class OrderPriceDetailView extends StatelessWidget {
 
                   // final isGreenRow = isShippingFree || isCouponDiscount;
 
+                  final rawColor = item?.colorCode?.trim() ?? "";
+                  final rowColor = Color(
+                    int.tryParse(rawColor.replaceFirst("#", "0xFF")) ??
+                        0xFF000000,
+                  );
+
                   return Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -63,16 +69,7 @@ class OrderPriceDetailView extends StatelessWidget {
                         keyText,
                         style: TextStyle(
                           fontFamily: "Nunito",
-                          color: Color(
-                            int.parse(
-                              (paymentSummaryModel
-                                          ?.data
-                                          ?.priceDetail?[index]
-                                          .colorCode ??
-                                      "0xFF000000")
-                                  .replaceFirst("#", "0xFF"),
-                            ),
-                          ),
+                          color: rowColor,
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                         ),
@@ -83,16 +80,7 @@ class OrderPriceDetailView extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                           fontFamily: "Nunito",
-                          color: Color(
-                            int.parse(
-                              (paymentSummaryModel
-                                          ?.data
-                                          ?.priceDetail?[index]
-                                          .colorCode ??
-                                      "0xFF000000")
-                                  .replaceFirst("#", "0xFF"),
-                            ),
-                          ),
+                          color: rowColor,
 
                           decoration: isShippingFree
                               ? TextDecoration.lineThrough

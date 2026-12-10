@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/modules/home/home_controller.dart';
 import 'package:tajer/app/modules/product_detail/select_size/select_size_controller.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 import '../../product_detail/select_size/select_size_view.dart';
 import '../header_view/header_view.dart';
 import '../home_model.dart';
@@ -297,6 +298,10 @@ class _PerfumeCellViewState extends State<PerfumeCellView> {
                               ],
                             ],
                           ),
+                        if ((product.bogoLabel ?? "").trim().isNotEmpty) ...[
+                          const SizedBox(height: 3),
+                          BogoBadge(label: product.bogoLabel, fontSize: 8),
+                        ],
                       ],
                     ),
                   ],

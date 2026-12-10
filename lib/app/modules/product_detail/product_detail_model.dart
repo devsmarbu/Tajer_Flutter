@@ -352,6 +352,10 @@ class ProductDetail {
   final String? shopTotalReviews;
   final String? shopLtemplateId;
   final String? shopUserId;
+  final String? bogoFound;
+  final String? bogoBuyQty;
+  final String? bogoFreeQty;
+  final String? bogoLabel;
 
   ProductDetail({
     this.shopFulfillmentBy,
@@ -449,6 +453,10 @@ class ProductDetail {
     this.shopTotalReviews,
     this.shopLtemplateId,
     this.shopUserId,
+    this.bogoFound,
+    this.bogoBuyQty,
+    this.bogoFreeQty,
+    this.bogoLabel,
   });
 
   factory ProductDetail.fromJson(Map<String, dynamic> json) => ProductDetail(
@@ -568,6 +576,10 @@ class ProductDetail {
     shopTotalReviews: json["shopTotalReviews"],
     shopLtemplateId: json["shop_ltemplate_id"],
     shopUserId: json["shop_user_id"],
+    bogoFound: json["bogo_found"]?.toString(),
+    bogoBuyQty: json["bogo_buy_qty"]?.toString(),
+    bogoFreeQty: json["bogo_free_qty"]?.toString(),
+    bogoLabel: json["bogoLabel"]?.toString(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -672,6 +684,10 @@ class ProductDetail {
     "shopTotalReviews": shopTotalReviews,
     "shop_ltemplate_id": shopLtemplateId,
     "shop_user_id": shopUserId,
+    "bogo_found": bogoFound,
+    "bogo_buy_qty": bogoBuyQty,
+    "bogo_free_qty": bogoFreeQty,
+    "bogoLabel": bogoLabel,
   };
 }
 
@@ -1126,6 +1142,10 @@ class BoxContent {
   final List<AvailableVariant>? availableVariants;
   List<AvailableOptionValue>? currentOptionValues;
   final String? hasSizechart;
+  final String? bogoFound;
+  final String? bogoBuyQty;
+  final String? bogoFreeQty;
+  final String? bogoLabel;
 
 
   BoxContent({
@@ -1155,7 +1175,10 @@ class BoxContent {
     this.availableVariants,
     this.currentOptionValues,
     this.hasSizechart,
-
+    this.bogoFound,
+    this.bogoBuyQty,
+    this.bogoFreeQty,
+    this.bogoLabel,
   });
 
   factory BoxContent.fromJson(Map<String, dynamic> json) => BoxContent(
@@ -1184,7 +1207,11 @@ class BoxContent {
     variantOptions: List<VariantOption>.from(json["variant_options"].map((x) => VariantOption.fromJson(x))),
     availableVariants: List<AvailableVariant>.from(json["available_variants"].map((x) => AvailableVariant.fromJson(x))),
     currentOptionValues: List<AvailableOptionValue>.from(json["current_option_values"].map((x) => AvailableOptionValue.fromJson(x))),
-    hasSizechart: json["has_sizechart"]
+    hasSizechart: json["has_sizechart"],
+    bogoFound: json["bogo_found"]?.toString(),
+    bogoBuyQty: json["bogo_buy_qty"]?.toString(),
+    bogoFreeQty: json["bogo_free_qty"]?.toString(),
+    bogoLabel: json["bogoLabel"]?.toString(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -1214,6 +1241,10 @@ class BoxContent {
     "available_variants": List<dynamic>.from((availableVariants ?? []).map((x) => x.toJson())),
     "current_option_values": List<dynamic>.from((currentOptionValues ?? []).map((x) => x.toJson())),
     "has_sizechart": hasSizechart,
+    "bogo_found": bogoFound,
+    "bogo_buy_qty": bogoBuyQty,
+    "bogo_free_qty": bogoFreeQty,
+    "bogoLabel": bogoLabel,
   };
 }
 
