@@ -695,10 +695,20 @@ class _ProductDetailViewState extends State<ProductDetailView> with SingleTicker
                             ],
                           ],
                         ),
-                      if ((productDetail?.bogoLabel ?? "").trim().isNotEmpty) ...[
+                      if (resolveBogoLabel(
+                        bogoLabel: productDetail?.bogoLabel,
+                        bogoFound: productDetail?.bogoFound,
+                        bogoBuyQty: productDetail?.bogoBuyQty,
+                        bogoFreeQty: productDetail?.bogoFreeQty,
+                      ).isNotEmpty) ...[
                         const SizedBox(height: 4),
                         BogoBadge(
-                          label: productDetail?.bogoLabel,
+                          label: resolveBogoLabel(
+                            bogoLabel: productDetail?.bogoLabel,
+                            bogoFound: productDetail?.bogoFound,
+                            bogoBuyQty: productDetail?.bogoBuyQty,
+                            bogoFreeQty: productDetail?.bogoFreeQty,
+                          ),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
                             vertical: 3,
@@ -1574,9 +1584,21 @@ class _ProductDetailViewState extends State<ProductDetailView> with SingleTicker
                                               ],
                                             ],
                                           ),
-                                        if ((item.bogoLabel ?? "").trim().isNotEmpty) ...[
+                                        if (resolveBogoLabel(
+                                          bogoLabel: item.bogoLabel,
+                                          bogoFound: item.bogoFound,
+                                          bogoBuyQty: item.bogoBuyQty,
+                                          bogoFreeQty: item.bogoFreeQty,
+                                        ).isNotEmpty) ...[
                                           const SizedBox(height: 4),
-                                          BogoBadge(label: item.bogoLabel),
+                                          BogoBadge(
+                                            label: resolveBogoLabel(
+                                              bogoLabel: item.bogoLabel,
+                                              bogoFound: item.bogoFound,
+                                              bogoBuyQty: item.bogoBuyQty,
+                                              bogoFreeQty: item.bogoFreeQty,
+                                            ),
+                                          ),
                                         ],
                                       ],
                                     ),

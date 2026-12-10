@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/modules/home/reel_page_view/reel_page_controller.dart';
 import 'package:tajer/app/modules/product_detail/shop_detail_view/shop_detail_view.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 import 'package:video_player/video_player.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../product_detail/select_size/select_size_controller.dart';
@@ -559,6 +560,22 @@ class _ReelCellState extends State<ReelCell> {
                                   ],
                                 ],
                               ),
+                            if (resolveBogoLabel(
+                              bogoLabel: product.bogoLabel,
+                              bogoFound: product.bogoFound,
+                              bogoBuyQty: product.bogoBuyQty,
+                              bogoFreeQty: product.bogoFreeQty,
+                            ).isNotEmpty) ...[
+                              const SizedBox(height: 4),
+                              BogoBadge(
+                                label: resolveBogoLabel(
+                                  bogoLabel: product.bogoLabel,
+                                  bogoFound: product.bogoFound,
+                                  bogoBuyQty: product.bogoBuyQty,
+                                  bogoFreeQty: product.bogoFreeQty,
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                         const SizedBox(height: 3),

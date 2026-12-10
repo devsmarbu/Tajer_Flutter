@@ -63,6 +63,12 @@ class ProductCard extends StatelessWidget {
     final tag = Get.parameters['uniqueId'];
     final controller = Get.put(ProductController(), tag: tag);
     final shopController = Get.put(ShopDetailController());
+    final bogoText = resolveBogoLabel(
+      bogoLabel: product.bogoLabel,
+      bogoFound: product.bogoFound,
+      bogoBuyQty: product.bogoBuyQty,
+      bogoFreeQty: product.bogoFreeQty,
+    );
 
     final rawDiscount = product.discount?.trim() ?? "";
     final bool hasDiscount =
@@ -168,7 +174,7 @@ class ProductCard extends StatelessWidget {
                       ),
 
                       /// SAVE PERCENTAGE & BOGO BADGE
-                      if (hasDiscount || (product.bogoLabel ?? "").trim().isNotEmpty)
+                      if (hasDiscount || bogoText.isNotEmpty)
                         Positioned(
                           top: 10,
                           left: 10,
@@ -196,11 +202,11 @@ class ProductCard extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                              if (hasDiscount && (product.bogoLabel ?? "").trim().isNotEmpty)
+                              if (hasDiscount && bogoText.isNotEmpty)
                                 const SizedBox(height: 4),
-                              if ((product.bogoLabel ?? "").trim().isNotEmpty)
+                              if (bogoText.isNotEmpty)
                                 BogoBadge(
-                                  label: product.bogoLabel,
+                                  label: bogoText,
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 8,
                                     vertical: 5,

@@ -1294,6 +1294,10 @@ extension HomeProductCopy on HomeProduct {
       ribbons: ribbons,
       is_in_any_wishlist: is_in_any_wishlist ?? this.is_in_any_wishlist,
       saveBgColor: saveBgColor,
+      bogoFound: bogoFound,
+      bogoBuyQty: bogoBuyQty,
+      bogoFreeQty: bogoFreeQty,
+      bogoLabel: bogoLabel,
     );
   }
 }

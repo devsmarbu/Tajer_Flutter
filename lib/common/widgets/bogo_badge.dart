@@ -40,6 +40,26 @@ class BogoBadge extends StatelessWidget {
   }
 }
 
+/// Returns [bogoLabel] if non-empty, otherwise builds `"Buy N Get M Free"`
+/// when [bogoFound] == `"1"` and [bogoBuyQty]/[bogoFreeQty] are positive.
+String resolveBogoLabel({
+  String? bogoLabel,
+  String? bogoFound,
+  String? bogoBuyQty,
+  String? bogoFreeQty,
+}) {
+  final explicit = (bogoLabel ?? '').trim();
+  if (explicit.isNotEmpty) return explicit;
+  if ((bogoFound ?? '').trim() != '1') return '';
+
+  final buy = int.tryParse((bogoBuyQty ?? '').trim()) ?? 0;
+  final free = int.tryParse((bogoFreeQty ?? '').trim()) ?? 0;
+  if (buy > 0 && free > 0) {
+    return 'Buy $buy Get $free Free';
+  }
+  return '';
+}
+
 /// Formats a zero price preserving the currency prefix from [originalPrice]
 /// (e.g. `"QR51"` -> `"QR0"`), or [fallbackCurrency] when [originalPrice] is
 /// purely numeric.

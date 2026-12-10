@@ -133,6 +133,25 @@ class _BeautyProductCellViewState extends State<BeautyProductCellView> {
                                             ),
                                           ),
                                         ),
+                                        if (resolveBogoLabel(
+                                          bogoLabel: product.bogoLabel,
+                                          bogoFound: product.bogoFound,
+                                          bogoBuyQty: product.bogoBuyQty,
+                                          bogoFreeQty: product.bogoFreeQty,
+                                        ).isNotEmpty)
+                                          Positioned(
+                                            top: 6,
+                                            left: 6,
+                                            child: BogoBadge(
+                                              label: resolveBogoLabel(
+                                                bogoLabel: product.bogoLabel,
+                                                bogoFound: product.bogoFound,
+                                                bogoBuyQty: product.bogoBuyQty,
+                                                bogoFreeQty: product.bogoFreeQty,
+                                              ),
+                                              fontSize: 8,
+                                            ),
+                                          ),
                                       ],
                                     ),
                                   ),
@@ -207,9 +226,22 @@ class _BeautyProductCellViewState extends State<BeautyProductCellView> {
                                             ],
                                           ],
                                         ),
-                                      if ((product.bogoLabel ?? "").trim().isNotEmpty) ...[
+                                      if (resolveBogoLabel(
+                                        bogoLabel: product.bogoLabel,
+                                        bogoFound: product.bogoFound,
+                                        bogoBuyQty: product.bogoBuyQty,
+                                        bogoFreeQty: product.bogoFreeQty,
+                                      ).isNotEmpty) ...[
                                         const SizedBox(height: 3),
-                                        BogoBadge(label: product.bogoLabel, fontSize: 8),
+                                        BogoBadge(
+                                          label: resolveBogoLabel(
+                                            bogoLabel: product.bogoLabel,
+                                            bogoFound: product.bogoFound,
+                                            bogoBuyQty: product.bogoBuyQty,
+                                            bogoFreeQty: product.bogoFreeQty,
+                                          ),
+                                          fontSize: 8,
+                                        ),
                                       ],
                                     ],
                                   ),
