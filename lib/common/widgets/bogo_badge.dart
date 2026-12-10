@@ -1,23 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-/// Compact badge/ribbon for displaying a product's `bogoLabel`
+/// Badge/ribbon for displaying a product's `bogoLabel`
 /// (e.g. "Buy 1 Get 1 Free" or "Includes 1 free").
+///
+/// Renders the localized circular BOGO badge image (`bogo_en.png` / `bogo_ar.png`)
+/// for Buy 1 Get 1 Free offers, and falls back to a compact text pill for
+/// other labels such as `"Includes N free"`.
 class BogoBadge extends StatelessWidget {
   final String? label;
   final EdgeInsetsGeometry padding;
   final double fontSize;
+  final double size;
 
   const BogoBadge({
     super.key,
     required this.label,
     this.padding = const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
     this.fontSize = 10,
+    this.size = 36,
   });
 
   @override
   Widget build(BuildContext context) {
     final text = (label ?? '').trim();
     if (text.isEmpty) return const SizedBox.shrink();
+
+    final lower = text.toLowerCase();
+    final isBuy1Get1 = lower == 'buy 1 get 1 free' ||
+        (text.contains('اشتر') && text.contains('مجان'));
+
+    if (isBuy1Get1) {
+      final langCode = (Localizations.maybeLocaleOf(context)?.languageCode ??
+              Get.locale?.languageCode ??
+              'en')
+          .toLowerCase();
+      final assetPath = langCode == 'ar'
+          ? 'assets/images/bogo_ar.png'
+          : 'assets/images/bogo_en.png';
+
+      return Image.asset(
+        assetPath,
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+      );
+    }
 
     return Container(
       padding: padding,
