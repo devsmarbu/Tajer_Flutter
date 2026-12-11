@@ -565,6 +565,7 @@ class _ReelCellState extends State<ReelCell> {
                               bogoFound: product.bogoFound,
                               bogoBuyQty: product.bogoBuyQty,
                               bogoFreeQty: product.bogoFreeQty,
+                                  bogoRibbon: product.bogoRibbon,
                             ).isNotEmpty) ...[
                               const SizedBox(height: 4),
                               BogoBadge(
@@ -573,7 +574,9 @@ class _ReelCellState extends State<ReelCell> {
                                   bogoFound: product.bogoFound,
                                   bogoBuyQty: product.bogoBuyQty,
                                   bogoFreeQty: product.bogoFreeQty,
+                                  bogoRibbon: product.bogoRibbon,
                                 ),
+                                ribbon: product.bogoRibbon,
                               ),
                             ],
                           ],

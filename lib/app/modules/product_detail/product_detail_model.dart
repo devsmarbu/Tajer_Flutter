@@ -5,6 +5,7 @@
 import 'dart:convert';
 
 import 'package:tajer/app/modules/home/home_model.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 
 ProductDetailModel productDetailModelFromJson(String str) =>
     ProductDetailModel.fromJson(json.decode(str));
@@ -356,6 +357,7 @@ class ProductDetail {
   final String? bogoBuyQty;
   final String? bogoFreeQty;
   final String? bogoLabel;
+  final BogoRibbon? bogoRibbon;
 
   ProductDetail({
     this.shopFulfillmentBy,
@@ -457,6 +459,7 @@ class ProductDetail {
     this.bogoBuyQty,
     this.bogoFreeQty,
     this.bogoLabel,
+    this.bogoRibbon,
   });
 
   factory ProductDetail.fromJson(Map<String, dynamic> json) => ProductDetail(
@@ -580,6 +583,7 @@ class ProductDetail {
     bogoBuyQty: json["bogo_buy_qty"]?.toString(),
     bogoFreeQty: json["bogo_free_qty"]?.toString(),
     bogoLabel: json["bogoLabel"]?.toString(),
+    bogoRibbon: BogoRibbon.tryParse(json["bogoRibbon"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -688,6 +692,7 @@ class ProductDetail {
     "bogo_buy_qty": bogoBuyQty,
     "bogo_free_qty": bogoFreeQty,
     "bogoLabel": bogoLabel,
+    "bogoRibbon": bogoRibbon?.toJson(),
   };
 }
 
@@ -1146,6 +1151,7 @@ class BoxContent {
   final String? bogoBuyQty;
   final String? bogoFreeQty;
   final String? bogoLabel;
+  final BogoRibbon? bogoRibbon;
 
 
   BoxContent({
@@ -1179,6 +1185,7 @@ class BoxContent {
     this.bogoBuyQty,
     this.bogoFreeQty,
     this.bogoLabel,
+    this.bogoRibbon,
   });
 
   factory BoxContent.fromJson(Map<String, dynamic> json) => BoxContent(
@@ -1212,6 +1219,7 @@ class BoxContent {
     bogoBuyQty: json["bogo_buy_qty"]?.toString(),
     bogoFreeQty: json["bogo_free_qty"]?.toString(),
     bogoLabel: json["bogoLabel"]?.toString(),
+    bogoRibbon: BogoRibbon.tryParse(json["bogoRibbon"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -1245,6 +1253,7 @@ class BoxContent {
     "bogo_buy_qty": bogoBuyQty,
     "bogo_free_qty": bogoFreeQty,
     "bogoLabel": bogoLabel,
+    "bogoRibbon": bogoRibbon?.toJson(),
   };
 }
 

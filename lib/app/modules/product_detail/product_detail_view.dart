@@ -700,6 +700,7 @@ class _ProductDetailViewState extends State<ProductDetailView> with SingleTicker
                         bogoFound: productDetail?.bogoFound,
                         bogoBuyQty: productDetail?.bogoBuyQty,
                         bogoFreeQty: productDetail?.bogoFreeQty,
+                            bogoRibbon: productDetail?.bogoRibbon,
                       ).isNotEmpty) ...[
                         const SizedBox(height: 4),
                         BogoBadge(
@@ -708,7 +709,9 @@ class _ProductDetailViewState extends State<ProductDetailView> with SingleTicker
                             bogoFound: productDetail?.bogoFound,
                             bogoBuyQty: productDetail?.bogoBuyQty,
                             bogoFreeQty: productDetail?.bogoFreeQty,
+                            bogoRibbon: productDetail?.bogoRibbon,
                           ),
+                          ribbon: productDetail?.bogoRibbon,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
                             vertical: 3,
@@ -1589,6 +1592,7 @@ class _ProductDetailViewState extends State<ProductDetailView> with SingleTicker
                                           bogoFound: item.bogoFound,
                                           bogoBuyQty: item.bogoBuyQty,
                                           bogoFreeQty: item.bogoFreeQty,
+                                              bogoRibbon: item.bogoRibbon,
                                         ).isNotEmpty) ...[
                                           const SizedBox(height: 4),
                                           BogoBadge(
@@ -1597,7 +1601,9 @@ class _ProductDetailViewState extends State<ProductDetailView> with SingleTicker
                                               bogoFound: item.bogoFound,
                                               bogoBuyQty: item.bogoBuyQty,
                                               bogoFreeQty: item.bogoFreeQty,
+                                              bogoRibbon: item.bogoRibbon,
                                             ),
+                                            ribbon: item.bogoRibbon,
                                           ),
                                         ],
                                       ],

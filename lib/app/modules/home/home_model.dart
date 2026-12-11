@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:tajer/common/widgets/bogo_badge.dart';
+
 import '../product_detail/product_detail_model.dart';
 import 'package:marquee_widget/marquee_widget.dart';
 import 'package:flutter/material.dart';
@@ -514,6 +516,7 @@ class HomeProduct {
   final String? bogoBuyQty;
   final String? bogoFreeQty;
   final String? bogoLabel;
+  final BogoRibbon? bogoRibbon;
 
   HomeProduct({
     this.prodcatName,
@@ -557,6 +560,7 @@ class HomeProduct {
     this.bogoBuyQty,
     this.bogoFreeQty,
     this.bogoLabel,
+    this.bogoRibbon,
   });
 
   factory HomeProduct.fromJson(Map<String, dynamic> json) => HomeProduct(
@@ -606,6 +610,7 @@ class HomeProduct {
     bogoBuyQty: json["bogo_buy_qty"]?.toString(),
     bogoFreeQty: json["bogo_free_qty"]?.toString(),
     bogoLabel: json["bogoLabel"]?.toString(),
+    bogoRibbon: BogoRibbon.tryParse(json["bogoRibbon"]),
     ribbons: json["ribbons"] == null
         ? []
         : List<dynamic>.from(json["ribbons"]!.map((x) => x)),
@@ -654,6 +659,7 @@ class HomeProduct {
     "bogo_buy_qty": bogoBuyQty,
     "bogo_free_qty": bogoFreeQty,
     "bogoLabel": bogoLabel,
+    "bogoRibbon": bogoRibbon?.toJson(),
     "ribbons": ribbons == null
         ? []
         : List<dynamic>.from(ribbons!.map((x) => x)),
@@ -896,6 +902,7 @@ class Product {
   final String? bogoBuyQty;
   final String? bogoFreeQty;
   final String? bogoLabel;
+  final BogoRibbon? bogoRibbon;
 
   Product({
     this.splpriceDisplayListPrice,
@@ -932,6 +939,7 @@ class Product {
     this.bogoBuyQty,
     this.bogoFreeQty,
     this.bogoLabel,
+    this.bogoRibbon,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
@@ -975,6 +983,7 @@ class Product {
     bogoBuyQty: json["bogo_buy_qty"]?.toString(),
     bogoFreeQty: json["bogo_free_qty"]?.toString(),
     bogoLabel: json["bogoLabel"]?.toString(),
+    bogoRibbon: BogoRibbon.tryParse(json["bogoRibbon"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -1016,6 +1025,7 @@ class Product {
     "bogo_buy_qty": bogoBuyQty,
     "bogo_free_qty": bogoFreeQty,
     "bogoLabel": bogoLabel,
+    "bogoRibbon": bogoRibbon?.toJson(),
   };
 }
 
@@ -1298,6 +1308,7 @@ extension HomeProductCopy on HomeProduct {
       bogoBuyQty: bogoBuyQty,
       bogoFreeQty: bogoFreeQty,
       bogoLabel: bogoLabel,
+      bogoRibbon: bogoRibbon,
     );
   }
 }

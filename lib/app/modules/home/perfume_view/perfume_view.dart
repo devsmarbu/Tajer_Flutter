@@ -124,6 +124,7 @@ class _PerfumeCellViewState extends State<PerfumeCellView> {
                           bogoFound: product.bogoFound,
                           bogoBuyQty: product.bogoBuyQty,
                           bogoFreeQty: product.bogoFreeQty,
+                                bogoRibbon: product.bogoRibbon,
                         ).isNotEmpty)
                           Positioned(
                             top: 6,
@@ -134,7 +135,9 @@ class _PerfumeCellViewState extends State<PerfumeCellView> {
                                 bogoFound: product.bogoFound,
                                 bogoBuyQty: product.bogoBuyQty,
                                 bogoFreeQty: product.bogoFreeQty,
+                                bogoRibbon: product.bogoRibbon,
                               ),
+                              ribbon: product.bogoRibbon,
                               fontSize: 8,
                             ),
                           ),
@@ -324,6 +327,7 @@ class _PerfumeCellViewState extends State<PerfumeCellView> {
                           bogoFound: product.bogoFound,
                           bogoBuyQty: product.bogoBuyQty,
                           bogoFreeQty: product.bogoFreeQty,
+                                bogoRibbon: product.bogoRibbon,
                         ).isNotEmpty) ...[
                           const SizedBox(height: 3),
                           BogoBadge(
@@ -332,7 +336,9 @@ class _PerfumeCellViewState extends State<PerfumeCellView> {
                               bogoFound: product.bogoFound,
                               bogoBuyQty: product.bogoBuyQty,
                               bogoFreeQty: product.bogoFreeQty,
+                                bogoRibbon: product.bogoRibbon,
                             ),
+                            ribbon: product.bogoRibbon,
                             fontSize: 8,
                           ),
                         ],

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/modules/wish_list/wish_list_items_view/wish_list_item_controller.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 import '../../Cart/MainCartView.dart';
 import '../../product_detail/select_size/select_size_controller.dart';
 import '../../product_detail/select_size/select_size_view.dart';
@@ -110,11 +111,33 @@ class _WishListItemsViewState extends State<WishListItemsView> {
                     height: 180,
                     width: double.infinity,
                     color: Colors.grey[100],
-                    child: Image.network(
-                      key: ValueKey("wishlist_image_network_$index"),
-                      item.productImageUrl ?? "",
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => const Icon(Icons.error),
+                    child: Stack(
+                      children: [
+                        Image.network(
+                          key: ValueKey("wishlist_image_network_$index"),
+                          item.productImageUrl ?? "",
+                          height: 180,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => const Icon(Icons.error),
+                        ),
+                        if (resolveBogoLabel(
+                          bogoLabel: item.bogoLabel,
+                          bogoFound: item.bogoFound,
+                          bogoBuyQty: item.bogoBuyQty,
+                          bogoFreeQty: item.bogoFreeQty,
+                          bogoRibbon: item.bogoRibbon,
+                        ).isNotEmpty)
+                          Positioned(
+                            top: 8,
+                            left: 8,
+                            child: BogoBadge(
+                              label: item.bogoLabel,
+                              ribbon: item.bogoRibbon,
+                              fontSize: 9,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),

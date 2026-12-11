@@ -1,56 +1,87 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
-/// Badge/ribbon for displaying a product's `bogoLabel`
-/// (e.g. "Buy 1 Get 1 Free" or "Includes 1 free").
+/// Backend ribbon for a buy-one-get-one offer.
 ///
-/// Renders the localized circular BOGO badge image (`bogo_en.png` / `bogo_ar.png`)
-/// for Buy 1 Get 1 Free offers, and falls back to a compact text pill for
-/// other labels such as `"Includes N free"`.
+/// ```json
+/// "bogoRibbon": {
+///   "badge_name": "Buy 1 Get 1 Free",
+///   "badge_color": "#FF0C0C",
+///   "badge_text_color": "#FDFBFF",
+///   "badge_shape_type": "1",
+///   "badge_display_inside": "1"
+/// }
+/// ```
+class BogoRibbon {
+  final String? badgeName;
+  final String? badgeColor;
+  final String? badgeTextColor;
+  final String? badgeShapeType;
+  final String? badgeDisplayInside;
+
+  const BogoRibbon({
+    this.badgeName,
+    this.badgeColor,
+    this.badgeTextColor,
+    this.badgeShapeType,
+    this.badgeDisplayInside,
+  });
+
+  factory BogoRibbon.fromJson(Map<String, dynamic> json) => BogoRibbon(
+        badgeName: json['badge_name']?.toString(),
+        badgeColor: json['badge_color']?.toString(),
+        badgeTextColor: json['badge_text_color']?.toString(),
+        badgeShapeType: json['badge_shape_type']?.toString(),
+        badgeDisplayInside: json['badge_display_inside']?.toString(),
+      );
+
+  static BogoRibbon? tryParse(dynamic json) {
+    if (json is Map<String, dynamic>) return BogoRibbon.fromJson(json);
+    if (json is Map) {
+      return BogoRibbon.fromJson(Map<String, dynamic>.from(json));
+    }
+    return null;
+  }
+
+  Map<String, dynamic> toJson() => {
+        'badge_name': badgeName,
+        'badge_color': badgeColor,
+        'badge_text_color': badgeTextColor,
+        'badge_shape_type': badgeShapeType,
+        'badge_display_inside': badgeDisplayInside,
+      };
+}
+
+/// Compact “Buy 1 Get 1 Free” chip shown under the price.
+///
+/// Background and text color come from [ribbon]. Without ribbon colors the
+/// chip stays black with white text.
 class BogoBadge extends StatelessWidget {
   final String? label;
+  final BogoRibbon? ribbon;
   final EdgeInsetsGeometry padding;
   final double fontSize;
-  final double size;
 
   const BogoBadge({
     super.key,
     required this.label,
+    this.ribbon,
     this.padding = const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
     this.fontSize = 10,
-    this.size = 36,
   });
 
   @override
   Widget build(BuildContext context) {
-    final text = (label ?? '').trim();
+    final ribbonName = (ribbon?.badgeName ?? '').trim();
+    final text = ribbonName.isNotEmpty ? ribbonName : (label ?? '').trim();
     if (text.isEmpty) return const SizedBox.shrink();
 
-    final lower = text.toLowerCase();
-    final isBuy1Get1 = lower == 'buy 1 get 1 free' ||
-        (text.contains('اشتر') && text.contains('مجان'));
-
-    if (isBuy1Get1) {
-      final langCode = (Localizations.maybeLocaleOf(context)?.languageCode ??
-              Get.locale?.languageCode ??
-              'en')
-          .toLowerCase();
-      final assetPath = langCode == 'ar'
-          ? 'assets/images/bogo_ar.png'
-          : 'assets/images/bogo_en.png';
-
-      return Image.asset(
-        assetPath,
-        width: size,
-        height: size,
-        fit: BoxFit.contain,
-      );
-    }
+    final background = _parseHex(ribbon?.badgeColor) ?? Colors.black;
+    final foreground = _parseHex(ribbon?.badgeTextColor) ?? Colors.white;
 
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: Colors.black,
+        color: background,
         borderRadius: BorderRadius.circular(4),
       ),
       child: Text(
@@ -58,24 +89,39 @@ class BogoBadge extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          color: Colors.white,
+          color: foreground,
           fontSize: fontSize,
           fontFamily: 'Nunito',
           fontWeight: FontWeight.w700,
+          height: 1.1,
         ),
       ),
     );
   }
+
+  Color? _parseHex(String? raw) {
+    if (raw == null) return null;
+    var hex = raw.trim().replaceAll('#', '');
+    if (hex.isEmpty) return null;
+    if (hex.length == 6) hex = 'FF$hex';
+    if (hex.length != 8) return null;
+    final value = int.tryParse(hex, radix: 16);
+    if (value == null) return null;
+    return Color(value);
+  }
 }
 
-/// Returns [bogoLabel] if non-empty, otherwise builds `"Buy N Get M Free"`
+/// Returns the ribbon name, then [bogoLabel], otherwise `"Buy N Get M Free"`
 /// when [bogoFound] == `"1"` and [bogoBuyQty]/[bogoFreeQty] are positive.
 String resolveBogoLabel({
   String? bogoLabel,
   String? bogoFound,
   String? bogoBuyQty,
   String? bogoFreeQty,
+  BogoRibbon? bogoRibbon,
 }) {
+  final ribbonName = (bogoRibbon?.badgeName ?? '').trim();
+  if (ribbonName.isNotEmpty) return ribbonName;
   final explicit = (bogoLabel ?? '').trim();
   if (explicit.isNotEmpty) return explicit;
   if ((bogoFound ?? '').trim() != '1') return '';

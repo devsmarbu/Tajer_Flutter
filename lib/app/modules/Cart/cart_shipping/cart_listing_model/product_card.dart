@@ -375,9 +375,18 @@ class _CartItemCardState extends State<CartItemCard> {
                               ],
                             ],
                           ),
-                        if ((item.bogoLabel ?? "").trim().isNotEmpty) ...[
+                        if (resolveBogoLabel(
+                          bogoLabel: item.bogoLabel,
+                          bogoFound: item.bogoFound,
+                          bogoBuyQty: item.bogoBuyQty,
+                          bogoFreeQty: item.bogoFreeQty,
+                          bogoRibbon: item.bogoRibbon,
+                        ).isNotEmpty) ...[
                           const SizedBox(height: 4),
-                          BogoBadge(label: item.bogoLabel),
+                          BogoBadge(
+                            label: item.bogoLabel,
+                            ribbon: item.bogoRibbon,
+                          ),
                         ],
                       ],
                     ],

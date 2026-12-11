@@ -197,6 +197,7 @@ class _DualHorizontalProductViewState extends State<DualHorizontalProductView> {
       bogoFound: product.bogoFound,
       bogoBuyQty: product.bogoBuyQty,
       bogoFreeQty: product.bogoFreeQty,
+      bogoRibbon: product.bogoRibbon,
     );
 
     final rawDiscount = product.discount?.trim() ?? "";
@@ -370,6 +371,7 @@ class _DualHorizontalProductViewState extends State<DualHorizontalProductView> {
                             if (bogoText.isNotEmpty)
                               BogoBadge(
                                 label: bogoText,
+                                ribbon: product.bogoRibbon,
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 8,
                                   vertical: 5,

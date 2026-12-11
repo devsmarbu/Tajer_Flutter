@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:tajer/app/modules/home/home_model.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 
 import '../../../product_detail/product_detail_model.dart';
 
@@ -581,6 +582,7 @@ class Available {
   final String? bogoDiscountTotal;
   final int? bogoIsFullyFree;
   final String? bogoLabel;
+  final BogoRibbon? bogoRibbon;
 
   Available({
     this.productId,
@@ -682,6 +684,7 @@ class Available {
     this.bogoDiscountTotal,
     this.bogoIsFullyFree,
     this.bogoLabel,
+    this.bogoRibbon,
   });
 
   factory Available.fromJson(Map<String, dynamic> json) => Available(
@@ -800,6 +803,7 @@ class Available {
     bogoDiscountTotal: json["bogo_discount_total"]?.toString() ?? "",
     bogoIsFullyFree: int.tryParse(json["bogo_is_fully_free"]?.toString() ?? "") ?? 0,
     bogoLabel: json["bogoLabel"]?.toString() ?? "",
+    bogoRibbon: BogoRibbon.tryParse(json["bogoRibbon"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -908,6 +912,7 @@ class Available {
     "bogo_discount_total": bogoDiscountTotal,
     "bogo_is_fully_free": bogoIsFullyFree,
     "bogoLabel": bogoLabel,
+    "bogoRibbon": bogoRibbon?.toJson(),
   };
 }
 
