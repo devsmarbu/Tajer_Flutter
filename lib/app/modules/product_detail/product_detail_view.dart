@@ -9,6 +9,7 @@ import 'package:tajer/app/Extensions/convert_extension.dart';
 import 'package:tajer/app/modules/product_detail/productSizeInfo/size_chart_screen.dart';
 import 'package:tajer/app/modules/product_detail/product_detail_model.dart'
     hide Value;
+import 'package:tajer/common/widgets/bogo_badge.dart';
 import 'package:tajer/app/modules/product_detail/product_images/fullscreen_product_images.dart';
 import 'package:tajer/app/modules/product_detail/select_size/select_size_controller.dart';
 import 'package:tajer/app/modules/product_detail/select_size/select_size_view.dart';
@@ -694,6 +695,27 @@ class _ProductDetailViewState extends State<ProductDetailView> with SingleTicker
                             ],
                           ],
                         ),
+                      if (resolveBogoLabel(
+                        bogoLabel: productDetail?.bogoLabel,
+                        bogoFound: productDetail?.bogoFound,
+                        bogoBuyQty: productDetail?.bogoBuyQty,
+                        bogoFreeQty: productDetail?.bogoFreeQty,
+                      ).isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        BogoBadge(
+                          label: resolveBogoLabel(
+                            bogoLabel: productDetail?.bogoLabel,
+                            bogoFound: productDetail?.bogoFound,
+                            bogoBuyQty: productDetail?.bogoBuyQty,
+                            bogoFreeQty: productDetail?.bogoFreeQty,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          fontSize: 11,
+                        ),
+                      ],
                     ],
                   ),
                 ],
@@ -1562,6 +1584,22 @@ class _ProductDetailViewState extends State<ProductDetailView> with SingleTicker
                                               ],
                                             ],
                                           ),
+                                        if (resolveBogoLabel(
+                                          bogoLabel: item.bogoLabel,
+                                          bogoFound: item.bogoFound,
+                                          bogoBuyQty: item.bogoBuyQty,
+                                          bogoFreeQty: item.bogoFreeQty,
+                                        ).isNotEmpty) ...[
+                                          const SizedBox(height: 4),
+                                          BogoBadge(
+                                            label: resolveBogoLabel(
+                                              bogoLabel: item.bogoLabel,
+                                              bogoFound: item.bogoFound,
+                                              bogoBuyQty: item.bogoBuyQty,
+                                              bogoFreeQty: item.bogoFreeQty,
+                                            ),
+                                          ),
+                                        ],
                                       ],
                                     ),
                                   ],

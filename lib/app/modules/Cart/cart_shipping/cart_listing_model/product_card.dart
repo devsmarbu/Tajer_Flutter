@@ -4,7 +4,9 @@ import 'package:tajer/app/Extensions/alert.dart';
 import 'package:tajer/app/core/constants/app_constants.dart';
 import 'package:tajer/app/core/constants/app_labels.dart';
 import 'package:tajer/app/modules/Cart/cart_shipping/regular_products/regular_product_controller.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 import 'package:tajer/utils/app_strings.dart';
+import 'package:tajer/utils/pref_store.dart';
 
 import '../../../product_detail/product_detail_model.dart';
 import '../../../product_detail/product_detail_view.dart';
@@ -302,43 +304,82 @@ class _CartItemCardState extends State<CartItemCard> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(
-                        item.theprice ?? "",
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontFamily: "Nunito",
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      if (item.specialPriceFound == "1")
+                      if (item.bogoIsFullyFree == 1) ...[
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              "${item.selprodPrice}",
+                              formatBogoZeroPrice(
+                                item.theprice,
+                                fallbackCurrency:
+                                    PrefStore().loadString(
+                                      AppConstants.currencySymbol,
+                                    ) ??
+                                    "",
+                              ),
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 14,
                                 fontFamily: "Nunito",
-                                fontWeight: FontWeight.w400,
-                                decoration: TextDecoration.lineThrough,
-                                color: Colors.grey,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
-                            if ((item.discount ?? "").isNotEmpty) ...
-                            [
+                            if ((item.theprice ?? "").isNotEmpty) ...[
                               const SizedBox(width: 4),
                               Text(
-                                item.discount ?? "",
+                                item.theprice ?? "",
                                 style: const TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   fontFamily: "Nunito",
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.green,
+                                  fontWeight: FontWeight.w500,
+                                  decoration: TextDecoration.lineThrough,
+                                  color: Colors.grey,
                                 ),
                               ),
                             ],
                           ],
                         ),
+                      ] else ...[
+                        Text(
+                          item.theprice ?? "",
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontFamily: "Nunito",
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        if (item.specialPriceFound == "1")
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                "${item.selprodPrice}",
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontFamily: "Nunito",
+                                  fontWeight: FontWeight.w400,
+                                  decoration: TextDecoration.lineThrough,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                              if ((item.discount ?? "").isNotEmpty) ...[
+                                const SizedBox(width: 4),
+                                Text(
+                                  item.discount ?? "",
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontFamily: "Nunito",
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.green,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        if ((item.bogoLabel ?? "").trim().isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          BogoBadge(label: item.bogoLabel),
+                        ],
+                      ],
                     ],
                   ),
                 ],

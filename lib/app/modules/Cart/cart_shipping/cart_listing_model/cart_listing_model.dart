@@ -574,6 +574,13 @@ class Available {
   final String? discount;
   final String? isDeliverable;
   final String? notDelevryReason;
+  final String? bogoFound;
+  final String? bogoBuyQty;
+  final String? bogoFreeQty;
+  final String? bogoFreeUnits;
+  final String? bogoDiscountTotal;
+  final int? bogoIsFullyFree;
+  final String? bogoLabel;
 
   Available({
     this.productId,
@@ -667,7 +674,14 @@ class Available {
     this.imageUrl,
     this.discount,
     this.isDeliverable,
-    this.notDelevryReason
+    this.notDelevryReason,
+    this.bogoFound,
+    this.bogoBuyQty,
+    this.bogoFreeQty,
+    this.bogoFreeUnits,
+    this.bogoDiscountTotal,
+    this.bogoIsFullyFree,
+    this.bogoLabel,
   });
 
   factory Available.fromJson(Map<String, dynamic> json) => Available(
@@ -779,6 +793,13 @@ class Available {
     discount: json["discount"] ?? "",
     isDeliverable: json["isDeliverable"] ?? "",
     notDelevryReason: json["notDelevryReason"] ?? "",
+    bogoFound: json["bogo_found"]?.toString() ?? "",
+    bogoBuyQty: json["bogo_buy_qty"]?.toString() ?? "",
+    bogoFreeQty: json["bogo_free_qty"]?.toString() ?? "",
+    bogoFreeUnits: json["bogo_free_units"]?.toString() ?? "",
+    bogoDiscountTotal: json["bogo_discount_total"]?.toString() ?? "",
+    bogoIsFullyFree: int.tryParse(json["bogo_is_fully_free"]?.toString() ?? "") ?? 0,
+    bogoLabel: json["bogoLabel"]?.toString() ?? "",
   );
 
   Map<String, dynamic> toJson() => {
@@ -880,6 +901,13 @@ class Available {
     "discount": discount,
     "isDeliverable": isDeliverable,
     "notDelevryReason": notDelevryReason,
+    "bogo_found": bogoFound,
+    "bogo_buy_qty": bogoBuyQty,
+    "bogo_free_qty": bogoFreeQty,
+    "bogo_free_units": bogoFreeUnits,
+    "bogo_discount_total": bogoDiscountTotal,
+    "bogo_is_fully_free": bogoIsFullyFree,
+    "bogoLabel": bogoLabel,
   };
 }
 

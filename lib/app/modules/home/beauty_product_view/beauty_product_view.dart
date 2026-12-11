@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/modules/home/home_controller.dart';
 import 'package:tajer/app/modules/productList/controllers/product_controller.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 import '../header_view/header_view.dart';
 import '../home_model.dart';
 
@@ -132,6 +133,25 @@ class _BeautyProductCellViewState extends State<BeautyProductCellView> {
                                             ),
                                           ),
                                         ),
+                                        if (resolveBogoLabel(
+                                          bogoLabel: product.bogoLabel,
+                                          bogoFound: product.bogoFound,
+                                          bogoBuyQty: product.bogoBuyQty,
+                                          bogoFreeQty: product.bogoFreeQty,
+                                        ).isNotEmpty)
+                                          Positioned(
+                                            top: 6,
+                                            left: 6,
+                                            child: BogoBadge(
+                                              label: resolveBogoLabel(
+                                                bogoLabel: product.bogoLabel,
+                                                bogoFound: product.bogoFound,
+                                                bogoBuyQty: product.bogoBuyQty,
+                                                bogoFreeQty: product.bogoFreeQty,
+                                              ),
+                                              fontSize: 8,
+                                            ),
+                                          ),
                                       ],
                                     ),
                                   ),
@@ -206,6 +226,23 @@ class _BeautyProductCellViewState extends State<BeautyProductCellView> {
                                             ],
                                           ],
                                         ),
+                                      if (resolveBogoLabel(
+                                        bogoLabel: product.bogoLabel,
+                                        bogoFound: product.bogoFound,
+                                        bogoBuyQty: product.bogoBuyQty,
+                                        bogoFreeQty: product.bogoFreeQty,
+                                      ).isNotEmpty) ...[
+                                        const SizedBox(height: 3),
+                                        BogoBadge(
+                                          label: resolveBogoLabel(
+                                            bogoLabel: product.bogoLabel,
+                                            bogoFound: product.bogoFound,
+                                            bogoBuyQty: product.bogoBuyQty,
+                                            bogoFreeQty: product.bogoFreeQty,
+                                          ),
+                                          fontSize: 8,
+                                        ),
+                                      ],
                                     ],
                                   ),
                                 ),

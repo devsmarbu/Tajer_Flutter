@@ -4,6 +4,7 @@ import 'package:tajer/app/core/routes/app_routes.dart';
 import 'package:tajer/app/modules/home/home_model.dart';
 import 'package:tajer/app/modules/productList/controllers/product_controller.dart';
 import 'package:tajer/app/modules/product_detail/product_detail_view.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 
 import '../../../utils/pref_store.dart';
 import '../../core/constants/app_constants.dart';
@@ -62,6 +63,12 @@ class ProductCard extends StatelessWidget {
     final tag = Get.parameters['uniqueId'];
     final controller = Get.put(ProductController(), tag: tag);
     final shopController = Get.put(ShopDetailController());
+    final bogoText = resolveBogoLabel(
+      bogoLabel: product.bogoLabel,
+      bogoFound: product.bogoFound,
+      bogoBuyQty: product.bogoBuyQty,
+      bogoFreeQty: product.bogoFreeQty,
+    );
 
     final rawDiscount = product.discount?.trim() ?? "";
     final bool hasDiscount =
@@ -166,29 +173,47 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
 
-                      /// SAVE PERCENTAGE BADGE
-                      if (hasDiscount)
+                      /// SAVE PERCENTAGE & BOGO BADGE
+                      if (hasDiscount || bogoText.isNotEmpty)
                         Positioned(
                           top: 10,
                           left: 10,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: badgeBgColor,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                            child: Text(
-                              saveBadgeText,
-                              style: TextStyle(
-                                color: badgeTextColor,
-                                fontSize: 9,
-                                fontWeight: FontWeight.w700,
-                                fontFamily: 'Nunito',
-                              ),
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (hasDiscount)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: badgeBgColor,
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  child: Text(
+                                    saveBadgeText,
+                                    style: TextStyle(
+                                      color: badgeTextColor,
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w700,
+                                      fontFamily: 'Nunito',
+                                    ),
+                                  ),
+                                ),
+                              if (hasDiscount && bogoText.isNotEmpty)
+                                const SizedBox(height: 4),
+                              if (bogoText.isNotEmpty)
+                                BogoBadge(
+                                  label: bogoText,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 5,
+                                  ),
+                                  fontSize: 9,
+                                ),
+                            ],
                           ),
                         ),
 

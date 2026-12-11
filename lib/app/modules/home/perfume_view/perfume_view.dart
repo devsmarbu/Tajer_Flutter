@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:tajer/app/modules/home/home_controller.dart';
 import 'package:tajer/app/modules/product_detail/select_size/select_size_controller.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
 import '../../product_detail/select_size/select_size_view.dart';
 import '../header_view/header_view.dart';
 import '../home_model.dart';
@@ -116,6 +117,27 @@ class _PerfumeCellViewState extends State<PerfumeCellView> {
                             ),
                           ),
                         ),
+
+                        /// BOGO BADGE
+                        if (resolveBogoLabel(
+                          bogoLabel: product.bogoLabel,
+                          bogoFound: product.bogoFound,
+                          bogoBuyQty: product.bogoBuyQty,
+                          bogoFreeQty: product.bogoFreeQty,
+                        ).isNotEmpty)
+                          Positioned(
+                            top: 6,
+                            left: 6,
+                            child: BogoBadge(
+                              label: resolveBogoLabel(
+                                bogoLabel: product.bogoLabel,
+                                bogoFound: product.bogoFound,
+                                bogoBuyQty: product.bogoBuyQty,
+                                bogoFreeQty: product.bogoFreeQty,
+                              ),
+                              fontSize: 8,
+                            ),
+                          ),
 
                         /// CART BUTTON
                         Positioned(
@@ -297,6 +319,23 @@ class _PerfumeCellViewState extends State<PerfumeCellView> {
                               ],
                             ],
                           ),
+                        if (resolveBogoLabel(
+                          bogoLabel: product.bogoLabel,
+                          bogoFound: product.bogoFound,
+                          bogoBuyQty: product.bogoBuyQty,
+                          bogoFreeQty: product.bogoFreeQty,
+                        ).isNotEmpty) ...[
+                          const SizedBox(height: 3),
+                          BogoBadge(
+                            label: resolveBogoLabel(
+                              bogoLabel: product.bogoLabel,
+                              bogoFound: product.bogoFound,
+                              bogoBuyQty: product.bogoBuyQty,
+                              bogoFreeQty: product.bogoFreeQty,
+                            ),
+                            fontSize: 8,
+                          ),
+                        ],
                       ],
                     ),
                   ],

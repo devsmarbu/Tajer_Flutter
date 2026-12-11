@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tajer/app/core/constants/app_constants.dart';
 import 'package:tajer/app/modules/Cart/cart_shipping/cart_listing_model/cart_listing_model.dart';
 import 'package:tajer/app/modules/product_detail/product_detail_model.dart';
+import 'package:tajer/common/widgets/bogo_badge.dart';
+import 'package:tajer/utils/pref_store.dart';
 
 import '../../../../utils/app_strings.dart';
 import '../../home/header_view/header_view.dart';
@@ -133,43 +136,82 @@ class SaveForLaterView extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text(
-                                item.theprice ?? "",
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontFamily: "Nunito",
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              if (item.specialPriceFound == "1")
+                              if (item.bogoIsFullyFree == 1) ...[
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      item.selprodPrice ?? "",
+                                      formatBogoZeroPrice(
+                                        item.theprice,
+                                        fallbackCurrency:
+                                            PrefStore().loadString(
+                                              AppConstants.currencySymbol,
+                                            ) ??
+                                            "",
+                                      ),
                                       style: const TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 14,
                                         fontFamily: "Nunito",
-                                        fontWeight: FontWeight.w800,
-                                        decoration: TextDecoration.lineThrough,
-                                        color: Colors.grey,
+                                        fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                    if ((item.discount ?? "").isNotEmpty) ...
-                                    [
+                                    if ((item.theprice ?? "").isNotEmpty) ...[
                                       const SizedBox(width: 4),
                                       Text(
-                                        item.discount ?? "",
+                                        item.theprice ?? "",
                                         style: const TextStyle(
-                                          fontSize: 11,
+                                          fontSize: 12,
                                           fontFamily: "Nunito",
                                           fontWeight: FontWeight.w600,
-                                          color: Colors.green,
+                                          decoration: TextDecoration.lineThrough,
+                                          color: Colors.grey,
                                         ),
                                       ),
                                     ],
                                   ],
                                 ),
+                              ] else ...[
+                                Text(
+                                  item.theprice ?? "",
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontFamily: "Nunito",
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                if (item.specialPriceFound == "1")
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        item.selprodPrice ?? "",
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          fontFamily: "Nunito",
+                                          fontWeight: FontWeight.w800,
+                                          decoration: TextDecoration.lineThrough,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                      if ((item.discount ?? "").isNotEmpty) ...[
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          item.discount ?? "",
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            fontFamily: "Nunito",
+                                            fontWeight: FontWeight.w600,
+                                            color: Colors.green,
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                if ((item.bogoLabel ?? "").trim().isNotEmpty) ...[
+                                  const SizedBox(height: 4),
+                                  BogoBadge(label: item.bogoLabel),
+                                ],
+                              ],
                             ],
                           ),
                         ],
