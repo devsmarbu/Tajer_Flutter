@@ -29,8 +29,8 @@ extensions.configure<ApplicationExtension> {
         applicationId = "com.tajershops.tajer"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        versionCode = 193
-        versionName = "7.9.4"
+        versionCode = 194
+        versionName = "7.9.5"
     }
 
     signingConfigs {
