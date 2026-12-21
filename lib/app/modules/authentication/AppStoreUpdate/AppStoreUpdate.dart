@@ -22,15 +22,19 @@ class AppUpdateService {
   RxBool forceUpdateRequired = false.obs;
 
   Future<void> checkForUpdate({bool isForceUpdate = false}) async {
-    final info = await PackageInfo.fromPlatform();
-    final bundleId = info.packageName;
-    final currentVersion = info.version;
+    try {
+      final info = await PackageInfo.fromPlatform();
+      final bundleId = info.packageName;
+      final currentVersion = info.version;
 
-    debugPrint("is force update: $isForceUpdate");
-    if (Platform.isIOS) {
-      await _checkIOS(bundleId, currentVersion, isForceUpdate);
-    } else {
+      debugPrint("is force update: $isForceUpdate");
+      if (Platform.isIOS) {
+        await _checkIOS(bundleId, currentVersion, isForceUpdate);
+      } else {
         await _checkAndroid(bundleId, currentVersion, isForceUpdate);
+      }
+    } catch (e) {
+      debugPrint("❌ checkForUpdate error: $e");
     }
   }
 

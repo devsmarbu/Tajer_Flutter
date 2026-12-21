@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -43,6 +44,32 @@ class SplashController extends GetxController with AppLoader {
   var fromSplash = true.obs;
   var shouldStopVideo = false.obs;
   var allowNavigation = true.obs;
+  Completer<void> _videoCompleter = Completer<void>();
+  Future<void>? _updateCheckFuture;
+
+  /// Resets video completion state when SplashView starts a new playback.
+  void resetVideoCompletion() {
+    if (_videoCompleter.isCompleted) {
+      _videoCompleter = Completer<void>();
+    }
+  }
+
+  /// Marks the splash video as finished (or failed) so pending navigation can proceed.
+  void markVideoFinished() {
+    if (!_videoCompleter.isCompleted) {
+      _videoCompleter.complete();
+    }
+  }
+
+  Future<void> _waitForVideoCompletion() async {
+    if (_videoCompleter.isCompleted) return;
+    await _videoCompleter.future.timeout(
+      const Duration(seconds: 15),
+      onTimeout: () {
+        debugPrint('⚠️ Splash video completion timed out, proceeding with navigation');
+      },
+    );
+  }
 
 
   @override
@@ -413,6 +440,21 @@ class SplashController extends GetxController with AppLoader {
     }
   }
 
+  Future<bool> _canProceedAfterSplash() async {
+    await _waitForVideoCompletion();
+    if (_updateCheckFuture != null) {
+      await _updateCheckFuture!.timeout(
+        const Duration(seconds: 5),
+        onTimeout: () {},
+      );
+    }
+    if (AppUpdateService.instance.forceUpdateRequired.value) {
+      debugPrint("⛔ Force update required → staying on splash");
+      return false;
+    }
+    return true;
+  }
+
   /// Determine next screen
   void handleRedirection() async {
     debugPrint("🚦 handleRedirection called");
@@ -425,6 +467,14 @@ class SplashController extends GetxController with AppLoader {
     if (!allowNavigation.value) {
       debugPrint("⛔ Login navigation blocked");
       return;
+    }
+
+    final forceUpdate =
+        pref.loadString(AppConstants.confEnableForceUpdate) == "1";
+    if (forceUpdate) {
+      _updateCheckFuture = AppUpdateService.instance.checkForUpdate(
+        isForceUpdate: true,
+      );
     }
 
     currentToken = pref.loadString(AppConstants.sessionToken) ?? "";
@@ -453,16 +503,9 @@ class SplashController extends GetxController with AppLoader {
       debugPrint('This should call only once.');
       goToHomeScreen();
     }
-    final forceUpdate =
-        pref.loadString(AppConstants.confEnableForceUpdate) == "1";
-    Future.delayed(Duration(seconds: 5), () {
-      AppUpdateService.instance.checkForUpdate(isForceUpdate: forceUpdate);
-    });
-
-    AppState.isReady = true;
   }
 
-  void goToHomeScreen() {
+  void goToHomeScreen() async {
 
     if (isEmployeeVerificationFlow) {
       debugPrint("⛔ Employee flow active → skip home");
@@ -473,66 +516,64 @@ class SplashController extends GetxController with AppLoader {
       return;
     }
 
-    Future.delayed(Duration(seconds: 4), () async {
-      AppState.isReady = true;
+    if (!await _canProceedAfterSplash()) return;
+    AppState.isReady = true;
 
 
-      // If WebView is open, DO NOT reset navigation
-      if (Get.currentRoute == AppRoutes.webViewScreen) {
-        debugPrint("⚠️ WebView active. Skipping home navigation.");
-        return;
-      }
-      if (!allowNavigation.value) return;
+    // If WebView is open, DO NOT reset navigation
+    if (Get.currentRoute == AppRoutes.webViewScreen) {
+      debugPrint("⚠️ WebView active. Skipping home navigation.");
+      return;
+    }
+    if (!allowNavigation.value) return;
 
-      if (Get.currentRoute == AppRoutes.bottomNavigation) {
-        return;
-      }
+    if (Get.currentRoute == AppRoutes.bottomNavigation) {
+      return;
+    }
 
-      shouldStopVideo.value = true;
+    shouldStopVideo.value = true;
 
-      Get.offAllNamed(AppRoutes.bottomNavigation);
-      debugPrint('here is app ready 1');
+    Get.offAllNamed(AppRoutes.bottomNavigation);
+    debugPrint('here is app ready 1');
 
-      if (redirectionURL != "") {
-        await Future.delayed(Duration(seconds: 1));
-        debugPrint('this is universal navigation 3');
-        UrlHandling.shared.universalUrlDetailsAPI(redirectionURL);
-        redirectionURL = "";
-      }
-    });
+    if (redirectionURL != "") {
+      await Future.delayed(Duration(seconds: 1));
+      debugPrint('this is universal navigation 3');
+      UrlHandling.shared.universalUrlDetailsAPI(redirectionURL);
+      redirectionURL = "";
+    }
   }
 
-  void goToLoginSignUp() {
+  void goToLoginSignUp() async {
 
     if (isEmployeeVerificationFlow) {
       debugPrint("⛔ Employee flow active → skip login/signup");
       return;
     }
 
-    Future.delayed(Duration(seconds: 4), () async {
-      AppState.isReady = true;
-      if (!allowNavigation.value) return;
-      debugPrint('here is app ready 1');
-      if (Get.currentRoute == AppRoutes.login ||
-          Get.currentRoute == AppRoutes.loginSignUp ||
-          Get.currentRoute == AppRoutes.registrationSuccessScreen ||
-          Get.currentRoute == AppRoutes.signUp ||
-          Get.currentRoute == AppRoutes.webViewScreen) {
-        return;
-      }
-      shouldStopVideo.value = true;
-      final skipped = pref.loadBoolean(AppConstants.skipForNow) ?? false;
+    if (!await _canProceedAfterSplash()) return;
+    AppState.isReady = true;
+    if (!allowNavigation.value) return;
+    debugPrint('here is app ready 1');
+    if (Get.currentRoute == AppRoutes.login ||
+        Get.currentRoute == AppRoutes.loginSignUp ||
+        Get.currentRoute == AppRoutes.registrationSuccessScreen ||
+        Get.currentRoute == AppRoutes.signUp ||
+        Get.currentRoute == AppRoutes.webViewScreen) {
+      return;
+    }
+    shouldStopVideo.value = true;
+    final skipped = pref.loadBoolean(AppConstants.skipForNow) ?? false;
 
-      if (!skipped) {
-        Get.offAllNamed(AppRoutes.loginSignUp);
-      }
-      if (redirectionURL != "") {
-        await Future.delayed(Duration(seconds: 1));
-        debugPrint('this is universal navigation 3');
-        UrlHandling.shared.universalUrlDetailsAPI(redirectionURL);
-        redirectionURL = "";
-      }
-    });
+    if (!skipped) {
+      Get.offAllNamed(AppRoutes.loginSignUp);
+    }
+    if (redirectionURL != "") {
+      await Future.delayed(Duration(seconds: 1));
+      debugPrint('this is universal navigation 3');
+      UrlHandling.shared.universalUrlDetailsAPI(redirectionURL);
+      redirectionURL = "";
+    }
   }
 
   void goToFeedBackPage() async {

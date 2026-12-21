@@ -119,28 +119,28 @@ class _PerfumeCellViewState extends State<PerfumeCellView> {
                         ),
 
                         /// BOGO BADGE
-                        if (resolveBogoLabel(
-                          bogoLabel: product.bogoLabel,
-                          bogoFound: product.bogoFound,
-                          bogoBuyQty: product.bogoBuyQty,
-                          bogoFreeQty: product.bogoFreeQty,
-                                bogoRibbon: product.bogoRibbon,
-                        ).isNotEmpty)
-                          Positioned(
-                            top: 6,
-                            left: 6,
-                            child: BogoBadge(
-                              label: resolveBogoLabel(
-                                bogoLabel: product.bogoLabel,
-                                bogoFound: product.bogoFound,
-                                bogoBuyQty: product.bogoBuyQty,
-                                bogoFreeQty: product.bogoFreeQty,
-                                bogoRibbon: product.bogoRibbon,
-                              ),
-                              ribbon: product.bogoRibbon,
-                              fontSize: 8,
-                            ),
-                          ),
+                        // if (resolveBogoLabel(
+                        //   bogoLabel: product.bogoLabel,
+                        //   bogoFound: product.bogoFound,
+                        //   bogoBuyQty: product.bogoBuyQty,
+                        //   bogoFreeQty: product.bogoFreeQty,
+                        //         bogoRibbon: product.bogoRibbon,
+                        // ).isNotEmpty)
+                        //   Positioned(
+                        //     top: 6,
+                        //     left: 6,
+                        //     child: BogoBadge(
+                        //       label: resolveBogoLabel(
+                        //         bogoLabel: product.bogoLabel,
+                        //         bogoFound: product.bogoFound,
+                        //         bogoBuyQty: product.bogoBuyQty,
+                        //         bogoFreeQty: product.bogoFreeQty,
+                        //         bogoRibbon: product.bogoRibbon,
+                        //       ),
+                        //       ribbon: product.bogoRibbon,
+                        //       fontSize: 8,
+                        //     ),
+                        //   ),
 
                         /// CART BUTTON
                         Positioned(

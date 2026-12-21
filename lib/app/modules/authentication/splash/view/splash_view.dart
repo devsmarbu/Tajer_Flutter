@@ -47,6 +47,7 @@ class _SplashViewState extends State<SplashView> {
     }
 
     /// ✅ Initialize video ONLY if needed
+    controller.resetVideoCompletion();
     _initVideo();
 
     /// ✅ Deep link special handling (Android)
@@ -66,31 +67,46 @@ class _SplashViewState extends State<SplashView> {
       videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
     )
       ..initialize().then((_) {
+        if (!mounted) {
+          controller.markVideoFinished();
+          return;
+        }
         _videoController?.play();
         _videoController?.addListener(_checkVideoCompletion);
-        if (mounted) setState(() {});
+        setState(() {});
+      }).catchError((error) {
+        debugPrint('❌ Splash video init error: $error');
+        controller.markVideoFinished();
       });
   }
 
   void _checkVideoCompletion() {
+    if (_videoFinished) return;
     if (AppUpdateService.instance.forceUpdateRequired.value) return;
 
     final v = _videoController?.value;
-    if (v == null || !v.isInitialized) return;
+    if (v == null) return;
+
+    if (v.hasError) {
+      debugPrint('❌ Splash video playback error: ${v.errorDescription}');
+      _videoFinished = true;
+      _videoController?.removeListener(_checkVideoCompletion);
+      controller.markVideoFinished();
+      return;
+    }
+
+    if (!v.isInitialized) return;
 
     final position = v.position;
     final duration = v.duration;
 
-    if (!_videoFinished &&
-        duration != null &&
-        position != null &&
+    if (duration > Duration.zero &&
         (position >= duration ||
-            position >= duration - const Duration(milliseconds: 200))) {
+            (!v.isPlaying &&
+                position >= duration - const Duration(milliseconds: 100)))) {
       _videoFinished = true;
       _videoController?.removeListener(_checkVideoCompletion);
-
-      /// 👉 Call APIs or navigate
-      //  controller.startAllSplashApis();
+      controller.markVideoFinished();
     }
   }
 
@@ -104,6 +120,7 @@ class _SplashViewState extends State<SplashView> {
   @override
   void dispose() {
     GlobalLoader.disable = false;
+    controller.markVideoFinished();
 
     try {
       _videoController?.removeListener(_checkVideoCompletion);
