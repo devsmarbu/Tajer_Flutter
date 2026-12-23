@@ -498,6 +498,7 @@ class HomeProduct {
   final String? productName;
   final String? prodcatId;
   final String? discount;
+  final String? discountNumber;
   final String? afilePhysicalPath;
   final String? isComingsoon;
   final String? shopLogoUrl;
@@ -542,6 +543,7 @@ class HomeProduct {
     this.productName,
     this.prodcatId,
     this.discount,
+    this.discountNumber,
     this.afilePhysicalPath,
     this.isComingsoon,
     this.shopLogoUrl,
@@ -593,6 +595,9 @@ class HomeProduct {
     productName: json["product_name"],
     prodcatId: json["prodcat_id"],
     discount: json["discount"],
+    discountNumber:
+        json["discountNumber"]?.toString() ??
+        json["discount_number"]?.toString(),
     afilePhysicalPath: json["afile_physical_path"],
     isComingsoon: json["isComingsoon"],
     shopLogoUrl: json["shop_logo_url"],
@@ -642,6 +647,7 @@ class HomeProduct {
     "product_name": productName,
     "prodcat_id": prodcatId,
     "discount": discount,
+    "discountNumber": discountNumber,
     "afile_physical_path": afilePhysicalPath,
     "isComingsoon": isComingsoon,
     "shop_logo_url": shopLogoUrl,
@@ -893,6 +899,7 @@ class Product {
   final String? theprice;
   final String? shopName;
   final String? discount;
+  final String? discountNumber;
   final String? productImageUrl;
   final String? isComingsoon;
   final String? availableInLocation;
@@ -930,6 +937,7 @@ class Product {
     this.theprice,
     this.shopName,
     this.discount,
+    this.discountNumber,
     this.productImageUrl,
     this.isComingsoon,
     this.availableInLocation,
@@ -974,6 +982,9 @@ class Product {
     theprice: json["theprice"],
     shopName: json["shop_name"],
     discount: json["discount"],
+    discountNumber:
+        json["discountNumber"]?.toString() ??
+        json["discount_number"]?.toString(),
     productImageUrl: json["product_image_url"],
     isComingsoon: json["isComingsoon"],
     availableInLocation: json["availableInLocation"],
@@ -1016,6 +1027,7 @@ class Product {
     "theprice": theprice,
     "shop_name": shopName,
     "discount": discount,
+    "discountNumber": discountNumber,
     "product_image_url": productImageUrl,
     "isComingsoon": isComingsoon,
     "availableInLocation": availableInLocation,
@@ -1290,6 +1302,7 @@ extension HomeProductCopy on HomeProduct {
       productName: productName,
       prodcatId: prodcatId,
       discount: discount,
+      discountNumber: discountNumber,
       afilePhysicalPath: afilePhysicalPath,
       isComingsoon: isComingsoon,
       shopLogoUrl: shopLogoUrl,

@@ -30,7 +30,7 @@ extensions.configure<ApplicationExtension> {
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = 194
-        versionName = "7.9.7"
+        versionName = "7.9.8"
     }
 
     signingConfigs {

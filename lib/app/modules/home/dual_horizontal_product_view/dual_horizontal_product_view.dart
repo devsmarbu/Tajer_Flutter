@@ -200,52 +200,26 @@ class _DualHorizontalProductViewState extends State<DualHorizontalProductView> {
       bogoRibbon: product.bogoRibbon,
     );
 
-    final rawDiscount = product.discount?.trim() ?? "";
-    final bool hasDiscount =
-        (rawDiscount.isNotEmpty &&
-            rawDiscount != "0" &&
-            rawDiscount != "0%" &&
-            rawDiscount.toLowerCase() != "0% off") ||
-        (product.specialPriceFound == "1") ||
-        (product.splpriceDisplayDisVal != null &&
-            product.splpriceDisplayDisVal!.trim().isNotEmpty &&
-            product.splpriceDisplayDisVal!.trim() != "0");
+    final String rawSaveTemplate = 'APP_SAVE_{PERCENT}'.tr;
+    final String saveTemplate = rawSaveTemplate == 'APP_SAVE_{PERCENT}'
+        ? 'Save {PERCENT}%'
+        : rawSaveTemplate.trim();
+    final bool hasSaveLabel = saveTemplate.isNotEmpty;
 
-    String saveBadgeText = 'Save 34%';
-    if (rawDiscount.isNotEmpty &&
-        rawDiscount != "0" &&
-        rawDiscount != "0%" &&
-        rawDiscount.toLowerCase() != "0% off") {
-      final clean = rawDiscount
-          .replaceAll(RegExp(r'off', caseSensitive: false), '')
-          .trim();
-      saveBadgeText = clean.toLowerCase().startsWith('save')
-          ? clean
-          : (clean.contains('%') ? 'Save $clean' : 'Save $clean%');
-    } else if (product.splpriceDisplayDisVal != null &&
-        product.splpriceDisplayDisVal!.trim().isNotEmpty &&
-        product.splpriceDisplayDisVal!.trim() != "0") {
-      final val = product.splpriceDisplayDisVal!.trim();
-      saveBadgeText = val.contains('%') ? 'Save $val' : 'Save $val%';
-    } else if (product.specialPriceFound == "1") {
-      try {
-        final original = double.tryParse(
-          product.selprodPrice?.replaceAll(RegExp(r'[^0-9.]'), '') ?? '',
-        );
-        final current = double.tryParse(
-          product.theprice?.replaceAll(RegExp(r'[^0-9.]'), '') ?? '',
-        );
-        if (original != null &&
-            current != null &&
-            original > current &&
-            original > 0) {
-          final pct = (((original - current) / original) * 100).round();
-          if (pct > 0) {
-            saveBadgeText = 'Save $pct%';
-          }
-        }
-      } catch (_) {}
-    }
+    final rawDiscountNumber = product.discountNumber?.trim() ?? "";
+    final bool hasDiscountNumber =
+        rawDiscountNumber.isNotEmpty &&
+        rawDiscountNumber != "0" &&
+        rawDiscountNumber != "0%";
+
+    final bool hasDiscount = hasSaveLabel && hasDiscountNumber;
+
+    final String saveBadgeText = hasDiscount
+        ? saveTemplate.replaceAll(
+            RegExp(r'\{PERCENT\}', caseSensitive: false),
+            rawDiscountNumber,
+          )
+        : '';
 
     final Color badgeBgColor = _parseColor(
       product.saveBgColor ??
